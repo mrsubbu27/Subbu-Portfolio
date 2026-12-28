@@ -3,10 +3,12 @@
     "name": "Konatham Venkata Subrahmanyeswara Rao",
     "nickname": "Subbu",
     "greeting": "Hi, I'm Subbu.",
-    "headline": "B.Tech Information Technology Student",
-    "tagline": "Learning, building, and exploring technology.",
-    "about": "I'm an Information Technology student interested in software development and Artificial Intelligence. Currently, I'm undergoing technical training at Calibo AI Academy, where I'm developing my skills in programming, databases, data analysis, and AI technologies.",
-    "location": "Andhra Pradesh, India",
+    "headline": "B.Tech Information Technology Student | AI/ML & Data Analytics",
+    "tagline": "Building data-driven applications and intelligent software using Python, Java, and MySQL.",
+    "about": "Information Technology undergraduate at Dhanekula Institute of Engineering and Technology with a CGPA of 8.43. Interested in Artificial Intelligence, Machine Learning, and data-driven problem-solving. Currently training at Calibo AI Academy, developing practical knowledge of AI/LLMs, prompt engineering, data analysis, and software technologies.",
+    "location": "Vijayawada, Andhra Pradesh, India",
+    "email": "konathamsubbuyadav@gmail.com",
+    "phone": "6281178769",
     "photo": "assets/subbu_passport2.png"
   },
 
@@ -22,8 +24,26 @@
       "institution": "Dhanekula Institute of Engineering and Technology",
       "location": "Ganguru, Andhra Pradesh",
       "duration": "2023 - 2027",
-      "cgpa": "8.4/10",
-      "note": "CGPA up to 3-2 semester"
+      "cgpa": "8.43/10",
+      "note": "CGPA up to current semester"
+    },
+    {
+      "degree": "Intermediate (MPC)",
+      "field": "Mathematics, Physics & Chemistry",
+      "institution": "Sri Chaitanya Junior College",
+      "location": "Vuyyuru, Andhra Pradesh",
+      "duration": "2021 - 2023",
+      "cgpa": "89.3%",
+      "note": ""
+    },
+    {
+      "degree": "SSC (10th Class)",
+      "field": "Secondary Education",
+      "institution": "Jesus Public School",
+      "location": "Veerankilock, Andhra Pradesh",
+      "duration": "2021",
+      "cgpa": "98.17%",
+      "note": ""
     }
   ],
 
@@ -33,42 +53,43 @@
       "items": ["Python", "Java", "SQL"]
     },
     {
-      "category": "Data Analysis",
-      "items": ["NumPy", "Pandas"]
+      "category": "Data Analysis & Visualization",
+      "items": ["EDA", "NumPy", "Pandas", "Matplotlib", "Seaborn", "Plotly"]
     },
     {
       "category": "Databases",
-      "items": ["MySQL", "DBMS"]
+      "items": ["MySQL", "DBMS", "SQL Joins", "CRUD Operations"]
     },
     {
       "category": "AI & Machine Learning",
       "items": [
-        "Artificial Intelligence",
-        "Generative AI",
+        "AI Fundamentals",
+        "LLM Fundamentals",
         "Prompt Engineering",
-        "Machine Learning"
+        "Machine Learning",
+        "Generative AI"
       ]
     },
     {
-      "category": "Tools",
-      "items": ["GitHub", "VS Code", "Jupyter Notebook"]
+      "category": "Tools & Core Concepts",
+      "items": ["Git", "GitHub", "VS Code", "MySQL Workbench", "Streamlit", "Jupyter Notebook", "OOP"]
     }
   ],
 
   "experience": [
     {
-      "title": "AI Academy Trainee",
+      "title": "Trainee",
       "organization": "Calibo AI Academy",
       "type": "Technical Training",
-      "description": "Participating in hands-on technical training focused on programming, databases, data analysis, and AI technologies."
+      "description": "Learning AI/LLM fundamentals, prompt engineering, and Python-based data analysis. Gaining practical exposure to EDA, data visualization, and DBIM (Digital Business Innovation Methodology) applied to real-world problems."
     }
   ],
 
   "projects": [
     {
       "name": "Customer Segmentation Dashboard",
-      "category": "Machine Learning",
-      "description": "An interactive dashboard that uses RFM analysis and K-Means clustering to group e-commerce customers based on their purchasing behaviour.",
+      "category": "Data Analytics / ML",
+      "description": "An interactive dashboard that uses RFM analysis and K-Means clustering to analyze customer data and group e-commerce customers based on purchasing behaviour.",
       "technologies": [
         "Python",
         "Pandas",
@@ -109,10 +130,24 @@
       "github": "https://github.com/mrsubbu27/india-tech-career-intelligence"
     },
     {
+      "name": "Explainable Multimodal Brain Tumor Analysis",
+      "category": "AI / ML (Proposed Project)",
+      "description": "Proposed an AI-based system combining brain MRI images and clinical information to support brain tumor analysis, exploring deep learning and Explainable AI techniques to interpret model predictions.",
+      "technologies": [
+        "Deep Learning",
+        "Explainable AI",
+        "Multimodal Analysis"
+      ],
+      "status": "Proposed"
+    },
+    {
       "name": "Sonic Presence",
       "category": "Final Year Project",
       "description": "A planned proxy-resistant classroom attendance system using near-ultrasonic sound signals and Android smartphones to verify student presence.",
-      "technologies": [],
+      "technologies": [
+        "Android",
+        "Audio Signal Processing"
+      ],
       "status": "Planning"
     }
   ],
@@ -122,34 +157,49 @@
       "name": "NumPy Practical Learning",
       "category": "Calibo AI Academy",
       "description": "Hands-on practice with NumPy arrays, indexing, slicing, array operations, and numerical computations.",
-      "technologies": [
-        "Python",
-        "NumPy",
-        "Jupyter Notebook"
-      ],
+      "technologies": ["Python", "NumPy", "Jupyter Notebook"],
       "github": "https://github.com/mrsubbu27/ai-ml-learning/tree/main/NumPy"
     },
     {
       "name": "Pandas Practical Learning",
       "category": "Calibo AI Academy",
       "description": "Practical exercises covering data manipulation, working with DataFrames, and handling tabular datasets.",
-      "technologies": [
-        "Python",
-        "Pandas",
-        "Jupyter Notebook"
-      ],
+      "technologies": ["Python", "Pandas", "Jupyter Notebook"],
       "github": "https://github.com/mrsubbu27/ai-ml-learning/tree/main/Pandas"
     },
     {
       "name": "SQL Practice and Assignments",
       "category": "Calibo AI Academy",
       "description": "SQL practice and database exercises completed as part of technical training.",
-      "technologies": [
-        "SQL",
-        "MySQL",
-        "MySQL Workbench"
-      ],
+      "technologies": ["SQL", "MySQL", "MySQL Workbench"],
       "github": "https://github.com/mrsubbu27/ai-ml-learning"
+    }
+  ],
+
+  "certifications": [
+    {
+      "name": "Human Computer Interaction (HCI)",
+      "issuer": "NPTEL",
+      "year": "2026",
+      "note": "Elite | Top 5%"
+    },
+    {
+      "name": "Software Testing",
+      "issuer": "NPTEL",
+      "year": "2026",
+      "note": ""
+    },
+    {
+      "name": "Software Project Management",
+      "issuer": "NPTEL",
+      "year": "2026",
+      "note": ""
+    },
+    {
+      "name": "Database Management System (Parts 1 & 2)",
+      "issuer": "Infosys Springboard",
+      "year": "2025",
+      "note": ""
     }
   ]
 }
