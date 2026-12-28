@@ -1,0 +1,155 @@
+{
+  "profile": {
+    "name": "Konatham Venkata Subrahmanyeswara Rao",
+    "nickname": "Subbu",
+    "greeting": "Hi, I'm Subbu.",
+    "headline": "B.Tech Information Technology Student",
+    "tagline": "Learning, building, and exploring technology.",
+    "about": "I'm an Information Technology student interested in software development and Artificial Intelligence. Currently, I'm undergoing technical training at Calibo AI Academy, where I'm developing my skills in programming, databases, data analysis, and AI technologies.",
+    "location": "Andhra Pradesh, India",
+    "photo": "assets/subbu_passport2.png"
+  },
+
+  "social": {
+    "github": "https://github.com/mrsubbu27",
+    "linkedin": "https://www.linkedin.com/in/konatham-rao/"
+  },
+
+  "education": [
+    {
+      "degree": "Bachelor of Technology",
+      "field": "Information Technology",
+      "institution": "Dhanekula Institute of Engineering and Technology",
+      "location": "Ganguru, Andhra Pradesh",
+      "duration": "2023 - 2027",
+      "cgpa": "8.4/10",
+      "note": "CGPA up to 3-2 semester"
+    }
+  ],
+
+  "skills": [
+    {
+      "category": "Programming Languages",
+      "items": ["Python", "Java", "SQL"]
+    },
+    {
+      "category": "Data Analysis",
+      "items": ["NumPy", "Pandas"]
+    },
+    {
+      "category": "Databases",
+      "items": ["MySQL", "DBMS"]
+    },
+    {
+      "category": "AI & Machine Learning",
+      "items": [
+        "Artificial Intelligence",
+        "Generative AI",
+        "Prompt Engineering",
+        "Machine Learning"
+      ]
+    },
+    {
+      "category": "Tools",
+      "items": ["GitHub", "VS Code", "Jupyter Notebook"]
+    }
+  ],
+
+  "experience": [
+    {
+      "title": "AI Academy Trainee",
+      "organization": "Calibo AI Academy",
+      "type": "Technical Training",
+      "description": "Participating in hands-on technical training focused on programming, databases, data analysis, and AI technologies."
+    }
+  ],
+
+  "projects": [
+    {
+      "name": "Customer Segmentation Dashboard",
+      "category": "Machine Learning",
+      "description": "An interactive dashboard that uses RFM analysis and K-Means clustering to group e-commerce customers based on their purchasing behaviour.",
+      "technologies": [
+        "Python",
+        "Pandas",
+        "Scikit-learn",
+        "Streamlit",
+        "Matplotlib"
+      ],
+      "status": "Completed",
+      "github": "https://github.com/mrsubbu27/customer-segmentation-dashboard",
+      "demo": "https://customer-segmentation-dashboard-2.onrender.com"
+    },
+    {
+      "name": "Retail Order Reporting ETL Pipeline",
+      "category": "Data Engineering",
+      "description": "A Python-based ETL pipeline for extracting, cleaning, validating, and transforming retail order data, with structured reporting data loaded into MySQL.",
+      "technologies": [
+        "Python",
+        "MySQL",
+        "SQL",
+        "ETL",
+        "Data Validation"
+      ],
+      "status": "Completed",
+      "github": "https://github.com/mrsubbu27/retail-order-etl"
+    },
+    {
+      "name": "India Tech Career Intelligence",
+      "category": "Data Analysis",
+      "description": "A collaborative project analyzing the Indian technology job market, including job roles, in-demand skills, company locations, salary ranges, and employment trends.",
+      "technologies": [
+        "Python",
+        "NumPy",
+        "Pandas",
+        "Matplotlib",
+        "Seaborn"
+      ],
+      "status": "In Progress",
+      "github": "https://github.com/mrsubbu27/india-tech-career-intelligence"
+    },
+    {
+      "name": "Sonic Presence",
+      "category": "Final Year Project",
+      "description": "A planned proxy-resistant classroom attendance system using near-ultrasonic sound signals and Android smartphones to verify student presence.",
+      "technologies": [],
+      "status": "Planning"
+    }
+  ],
+
+  "trainingAssignments": [
+    {
+      "name": "NumPy Practical Learning",
+      "category": "Calibo AI Academy",
+      "description": "Hands-on practice with NumPy arrays, indexing, slicing, array operations, and numerical computations.",
+      "technologies": [
+        "Python",
+        "NumPy",
+        "Jupyter Notebook"
+      ],
+      "github": "https://github.com/mrsubbu27/ai-ml-learning/tree/main/NumPy"
+    },
+    {
+      "name": "Pandas Practical Learning",
+      "category": "Calibo AI Academy",
+      "description": "Practical exercises covering data manipulation, working with DataFrames, and handling tabular datasets.",
+      "technologies": [
+        "Python",
+        "Pandas",
+        "Jupyter Notebook"
+      ],
+      "github": "https://github.com/mrsubbu27/ai-ml-learning/tree/main/Pandas"
+    },
+    {
+      "name": "SQL Practice and Assignments",
+      "category": "Calibo AI Academy",
+      "description": "SQL practice and database exercises completed as part of technical training.",
+      "technologies": [
+        "SQL",
+        "MySQL",
+        "MySQL Workbench"
+      ],
+      "github": "https://github.com/mrsubbu27/ai-ml-learning"
+    }
+  ]
+}
