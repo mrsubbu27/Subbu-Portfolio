@@ -18,9 +18,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Subtle Mouse-Following Halo (Desktop fine-pointer only) -->
+  <div class="cursor-halo" id="cursor-halo" aria-hidden="true"></div>
 
   <!-- Intro Splash (<= 0.9s) -->
   <div class="splash" id="splash" aria-hidden="true">
@@ -114,9 +120,14 @@
         <div class="hero-stage" id="hero-stage">
           <!-- Floating Voice Intro Play/Pause Control -->
           <button class="voice-orb" id="voice-btn" type="button" aria-label="Play voice introduction">
+            <svg class="voice-progress" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="voice-progress-bg" cx="50" cy="50" r="46" />
+              <circle class="voice-progress-bar" id="voice-progress-bar" cx="50" cy="50" r="46" />
+            </svg>
             <span class="voice-ring" aria-hidden="true"></span>
             <span class="voice-ring ring-2" aria-hidden="true"></span>
             <span class="voice-icon" id="voice-icon">▶</span>
+            <span class="voice-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             <span class="voice-label" id="voice-label">PLAY INTRO</span>
           </button>
           <audio id="intro-audio" src="assets/intro.mp3" preload="metadata"></audio>
@@ -154,7 +165,8 @@
               <span class="strap-band"></span>
               <span class="strap-clip"></span>
             </div>
-            <div class="id-card" data-tilt="12">
+            <div class="id-card" data-tilt="14">
+              <span class="id-glare" aria-hidden="true"></span>
               <div class="id-hole" aria-hidden="true"></div>
               <div class="id-header">
                 <span class="id-brand">SUBBU</span>
@@ -422,6 +434,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>

@@ -101,9 +101,75 @@ function initNavigation() {
   window.addEventListener("scroll", updateActiveNav, { passive: true });
 }
 
-// ---------- Scroll Reveal ----------
+// ---------- Scroll Progress Bar ----------
+function initScrollProgress() {
+  const bar = document.getElementById("scroll-progress");
+  if (!bar) return;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    bar.style.width = `${pct.toFixed(2)}%`;
+  };
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+}
+
+// ---------- Subtle Mouse-Following Halo ----------
+function initCursorHalo() {
+  if (window.matchMedia("(pointer: coarse)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const halo = document.getElementById("cursor-halo");
+  if (!halo) return;
+
+  let tx = -100, ty = -100, cx = -100, cy = -100;
+  let rafId = null;
+
+  const tick = () => {
+    cx += (tx - cx) * 0.16;
+    cy += (ty - cy) * 0.16;
+    halo.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+    if (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  };
+
+  window.addEventListener("mousemove", e => {
+    tx = e.clientX;
+    ty = e.clientY;
+    halo.classList.add("visible");
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", () => halo.classList.remove("visible"));
+
+  const hoverSel = "a, button, .id-card, .pin-card, .project-card, .lab-card";
+  document.addEventListener("mouseover", e => {
+    if (e.target.closest(hoverSel)) halo.classList.add("hovering");
+  });
+  document.addEventListener("mouseout", e => {
+    if (e.target.closest(hoverSel)) halo.classList.remove("hovering");
+  });
+}
+
+// ---------- Scroll Reveal (with subtle stagger) ----------
 function initReveals() {
   const reveals = document.querySelectorAll(".reveal");
+
+  // Assign gentle stagger delays inside multi-card grids
+  const groupSelectors = [
+    ".skills-grid", ".process-grid", ".featured-stack", ".labs-grid",
+    ".exp-grid", ".engagement-list", ".cert-grid", ".edu-grid", ".soft-grid"
+  ];
+  groupSelectors.forEach(sel => {
+    document.querySelectorAll(sel).forEach(parent => {
+      parent.querySelectorAll(".reveal").forEach((el, idx) => {
+        el.style.setProperty("--reveal-delay", `${Math.min(idx * 70, 350)}ms`);
+      });
+    });
+  });
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -112,7 +178,7 @@ function initReveals() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
 
   reveals.forEach(el => observer.observe(el));
 }
@@ -124,6 +190,7 @@ function initHeroParallax() {
 
   const hero = document.getElementById("home");
   const motionEl = document.getElementById("hero-portrait-motion");
+  const glowEl = hero?.querySelector(".hero-glow");
   if (!hero || !motionEl) return;
 
   let tx = 0, ty = 0, rx = 0, ry = 0;
@@ -138,6 +205,10 @@ function initHeroParallax() {
 
     motionEl.style.transform =
       `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) rotateY(${cry.toFixed(2)}deg) rotateX(${crx.toFixed(2)}deg)`;
+
+    if (glowEl) {
+      glowEl.style.transform = `translate3d(${(-cx * 1.6).toFixed(1)}px, ${(-cy * 1.4).toFixed(1)}px, 0)`;
+    }
 
     const settled =
       Math.abs(tx - cx) < 0.05 &&
@@ -175,26 +246,58 @@ function initHeroParallax() {
 
 function init3DEffects() {
   if (window.matchMedia("(pointer: coarse)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  // Interactive 3D ID Card + Holographic Glare
   const idCard = document.querySelector(".id-card");
   if (idCard) {
-    const maxTilt = Number(idCard.getAttribute("data-tilt")) || 12;
+    const maxTilt = Number(idCard.getAttribute("data-tilt")) || 14;
     idCard.addEventListener("mousemove", e => {
       const rect = idCard.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      idCard.style.transform = `rotateY(${x * maxTilt * 2}deg) rotateX(${-y * maxTilt * 2}deg) scale(1.03)`;
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const x = px - 0.5;
+      const y = py - 0.5;
+      idCard.style.transform = `rotateY(${(x * maxTilt * 2).toFixed(2)}deg) rotateX(${(-y * maxTilt * 2).toFixed(2)}deg) scale(1.04)`;
+      idCard.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+      idCard.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
     });
     idCard.addEventListener("mouseleave", () => {
       idCard.style.transform = "";
     });
   }
 
-  document.querySelectorAll(".project-card").forEach(card => {
+  // Interactive 3D Tilt + Spotlight on Project & Lab Cards
+  document.querySelectorAll(".project-card, .lab-card").forEach(card => {
+    const isFeatured = card.classList.contains("project-card");
+    const tiltStrength = isFeatured ? 5 : 7;
+
     card.addEventListener("mousemove", e => {
       const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
-      card.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rx = -(py - 0.5) * tiltStrength;
+      const ry = (px - 0.5) * tiltStrength;
+      card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+      card.style.transform = `translateY(-4px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+
+  // Subtle magnetic pull on hero CTAs & Play Intro orb
+  document.querySelectorAll(".hero-cta .btn, .voice-orb").forEach(btn => {
+    btn.addEventListener("mousemove", e => {
+      const rect = btn.getBoundingClientRect();
+      const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+      const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+      btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    });
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
     });
   });
 }
@@ -449,23 +552,29 @@ function renderAll(data) {
   }
 }
 
-// ---------- Voice Intro Player (MP3 + Web Speech fallback) ----------
+// ---------- Voice Intro Player (MP3 + progress ring + speaking aura + Web Speech fallback) ----------
 function initVoiceIntro() {
   const btn = document.getElementById("voice-btn");
   const audio = document.getElementById("intro-audio");
   const icon = document.getElementById("voice-icon");
   const label = document.getElementById("voice-label");
+  const stage = document.getElementById("hero-stage");
+  const progressBar = document.getElementById("voice-progress-bar");
+  const circumference = 289;
   if (!btn) return;
 
   const setIdle = () => {
     btn.classList.remove("playing");
+    stage?.classList.remove("is-speaking");
     btn.setAttribute("aria-label", "Play voice introduction");
     if (icon) icon.textContent = "▶";
     if (label) label.textContent = "PLAY INTRO";
+    if (progressBar) progressBar.style.strokeDashoffset = String(circumference);
   };
 
   const setPlaying = () => {
     btn.classList.add("playing");
+    stage?.classList.add("is-speaking");
     btn.setAttribute("aria-label", "Pause voice introduction");
     if (icon) icon.textContent = "❚❚";
     if (label) label.textContent = "PLAYING";
@@ -477,7 +586,7 @@ function initVoiceIntro() {
       return;
     }
     const text = PORTFOLIO_DATA?.profile?.introSpeech ||
-      "Hi, I'm Subbu — a final-year B.Tech Information Technology student building data-driven applications and AI software using Python, Java, and MySQL.";
+      "Hi, I'm Subbu — an aspiring AI Engineer focused on Generative AI, Agentic AI, and AI Application Development.";
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.rate = 0.98;
@@ -506,6 +615,11 @@ function initVoiceIntro() {
   });
 
   if (audio) {
+    audio.addEventListener("timeupdate", () => {
+      if (!progressBar || !audio.duration) return;
+      const pct = Math.min(1, audio.currentTime / audio.duration);
+      progressBar.style.strokeDashoffset = String(circumference * (1 - pct));
+    });
     audio.addEventListener("ended", setIdle);
   }
 }
@@ -596,6 +710,8 @@ function initClock() {
 
 // ---------- Boot ----------
 initSplash();
+initScrollProgress();
+initCursorHalo();
 initNavigation();
 initHeroParallax();
 initVoiceIntro();

@@ -87,6 +87,49 @@ button {
   z-index: 2;
 }
 
+/* ---------- Scroll Progress & Subtle Mouse-Following Halo ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 200;
+  background: linear-gradient(90deg, #ffffff, #ff9d8a, var(--accent));
+  box-shadow: 0 0 10px rgba(255, 46, 37, 0.55);
+  pointer-events: none;
+}
+
+.cursor-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 70%);
+  pointer-events: none;
+  z-index: 180;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+  transition: width 0.22s ease, height 0.22s ease, opacity 0.25s ease, border-color 0.22s ease, background 0.22s ease;
+  mix-blend-mode: difference;
+}
+
+.cursor-halo.visible { opacity: 1; }
+
+.cursor-halo.hovering {
+  width: 58px;
+  height: 58px;
+  border-color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@media (pointer: coarse) {
+  .cursor-halo { display: none !important; }
+}
+
 /* ---------- Splash Intro ---------- */
 .splash {
   position: fixed;
@@ -512,6 +555,29 @@ button {
   z-index: 4;
 }
 
+.hero-copy.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-copy > * {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: heroRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-copy > *:nth-child(1) { animation-delay: 0.18s; }
+.hero-copy > *:nth-child(2) { animation-delay: 0.28s; }
+.hero-copy > *:nth-child(3) { animation-delay: 0.38s; }
+.hero-copy > *:nth-child(4) { animation-delay: 0.46s; }
+.hero-copy > *:nth-child(5) { animation-delay: 0.56s; }
+.hero-copy > *:nth-child(6) { animation-delay: 0.64s; }
+.hero-copy > *:nth-child(7) { animation-delay: 0.72s; }
+
+@keyframes heroRise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .hero-kicker {
   display: inline-block;
   padding: 6px 14px;
@@ -728,6 +794,84 @@ button {
 
 .voice-orb.playing .voice-icon { margin-left: 0; }
 
+.hero-stage.is-speaking .hero-portrait {
+  filter: drop-shadow(0 0 28px rgba(255, 240, 210, 0.42)) drop-shadow(0 26px 50px rgba(70, 0, 0, 0.38));
+}
+
+.hero-stage.is-speaking::before {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  right: 12%;
+  bottom: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 235, 205, 0.32), transparent 68%);
+  filter: blur(22px);
+  animation: speakAura 1.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes speakAura {
+  0%, 100% { transform: scale(0.95); opacity: 0.55; }
+  50% { transform: scale(1.16); opacity: 0.95; }
+}
+
+.voice-progress {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.voice-progress-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 2.5;
+}
+
+.voice-progress-bar {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 289;
+  stroke-dashoffset: 289;
+  transition: stroke-dashoffset 0.15s linear;
+}
+
+.voice-eq {
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 16px;
+}
+
+.voice-eq i {
+  display: block;
+  width: 3px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--accent);
+  animation: eqBounce 0.75s ease-in-out infinite;
+}
+
+.voice-eq i:nth-child(2) { animation-delay: 0.15s; }
+.voice-eq i:nth-child(3) { animation-delay: 0.3s; }
+.voice-eq i:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes eqBounce {
+  0%, 100% { height: 5px; }
+  50% { height: 16px; }
+}
+
+.voice-orb.playing .voice-icon { display: none; }
+.voice-orb.playing .voice-eq { display: inline-flex; }
+
 .voice-label {
   font-family: var(--font-mono);
   font-size: 9px;
@@ -829,7 +973,20 @@ button {
   transform-style: preserve-3d;
   transition: transform 0.22s ease, box-shadow 0.22s ease;
   position: relative;
+  overflow: hidden;
 }
+
+.id-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 4;
+  background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 25%), rgba(255, 255, 255, 0.26), transparent 62%);
+  transition: opacity 0.25s ease;
+}
+
+.id-card:hover .id-glare { opacity: 1; }
 
 .id-hole {
   width: 44px;
@@ -1164,6 +1321,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  perspective: 1200px;
 }
 
 .project-card {
@@ -1173,8 +1331,15 @@ button {
   border-radius: var(--radius-lg);
   padding: clamp(26px, 4vw, 40px);
   overflow: hidden;
-  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
   transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-card > * {
+  position: relative;
+  z-index: 2;
+  transform: translateZ(18px);
 }
 
 .project-card::before {
@@ -1297,9 +1462,11 @@ button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
+  perspective: 1200px;
 }
 
 .lab-card {
+  position: relative;
   background: var(--dark-card);
   border: 1px solid var(--dark-border);
   border-radius: var(--radius-md);
@@ -1308,8 +1475,23 @@ button {
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+  overflow: hidden;
 }
+
+.lab-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 20%), rgba(255, 46, 37, 0.12), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.lab-card:hover::before { opacity: 1; }
 
 .lab-card:hover {
   transform: translateY(-4px);
@@ -1878,13 +2060,15 @@ button {
 /* ---------- Scroll Reveal ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(28px) scale(0.985);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 .reveal.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 /* ---------- Responsive Breakpoints ---------- */
