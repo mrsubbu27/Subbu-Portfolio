@@ -14,7 +14,7 @@
     "heroPhoto": "assets/subbu_hero.webp",
     "idPhoto": "assets/id_photo.webp",
     "introAudio": "assets/intro.mp3",
-    "resume": "",
+    "resume": "assets/resume.pdf",
     "introSpeech": "Hi, I'm Subbu — Konatham Venkata Subrahmanyeswara Rao, a final-year B.Tech Information Technology student at Dhanekula Institute of Engineering and Technology. I build data-driven applications, ETL pipelines, and intelligent software using Python, Java, and MySQL. Feel free to explore my projects and connect with me!"
   },
   "social": {
@@ -45,59 +45,42 @@
     "campus": "DIET · AP",
     "status": "AVAILABLE"
   },
+  "verifiedHighlights": [
+    "Python · SQL · ML",
+    "50K-Row MySQL ETL",
+    "Deployed Live Demos",
+    "Documented on GitHub"
+  ],
   "skillGroups": [
     {
+      "code": "PR",
       "category": "Programming Languages",
-      "items": [
-        { "name": "Python", "level": 90 },
-        { "name": "SQL", "level": 86 },
-        { "name": "Java", "level": 78 }
-      ]
+      "items": ["Python", "SQL", "Java"]
     },
     {
+      "code": "DA",
       "category": "Data Analysis & Visualization",
-      "items": [
-        { "name": "Pandas & NumPy", "level": 88 },
-        { "name": "Exploratory Data Analysis", "level": 88 },
-        { "name": "Matplotlib & Seaborn", "level": 82 },
-        { "name": "Plotly", "level": 72 }
-      ]
+      "items": ["Pandas", "NumPy", "Exploratory Data Analysis", "Matplotlib", "Seaborn", "Plotly"]
     },
     {
+      "code": "AI",
       "category": "AI, ML & GenAI",
-      "items": [
-        { "name": "Machine Learning (Scikit-learn)", "level": 78 },
-        { "name": "LLM Fundamentals", "level": 76 },
-        { "name": "Prompt Engineering", "level": 84 },
-        { "name": "Agentic AI (Learning)", "level": 68 }
-      ]
+      "items": ["Scikit-learn", "K-Means & RFM", "LLM Fundamentals", "Prompt Engineering", "Agentic AI (Learning)"]
     },
     {
+      "code": "DB",
       "category": "Databases & Pipelines",
-      "items": [
-        { "name": "MySQL (InnoDB)", "level": 85 },
-        { "name": "ETL & Data Validation", "level": 82 },
-        { "name": "SQL Joins & DBMS", "level": 84 },
-        { "name": "PostgreSQL (Team Project)", "level": 68 }
-      ]
+      "items": ["MySQL (InnoDB)", "ETL Pipelines", "Data Validation", "SQL Joins & DBMS", "PostgreSQL (Team Project)"]
     },
     {
-      "category": "Tools & Frameworks",
-      "items": [
-        { "name": "Git & GitHub", "level": 85 },
-        { "name": "Streamlit", "level": 82 },
-        { "name": "Jupyter Notebook", "level": 88 },
-        { "name": "VS Code & MySQL Workbench", "level": 86 }
-      ]
+      "code": "AP",
+      "category": "Apps & Tools",
+      "items": ["Streamlit", "Git & GitHub", "Jupyter Notebook", "VS Code", "MySQL Workbench"]
     },
     {
+      "code": "CS",
       "category": "Core CS Concepts",
-      "items": [
-        { "name": "Object-Oriented Programming", "level": 82 },
-        { "name": "DBMS & Normalization", "level": 84 },
-        { "name": "Software Testing", "level": 76 },
-        { "name": "Human-Computer Interaction", "level": 85 }
-      ]
+      "items": ["OOP", "DBMS & Normalization", "Software Testing", "Human-Computer Interaction"]
     }
   ],
   "process": [
@@ -243,22 +226,26 @@
     {
       "issuer": "NPTEL · 2026",
       "name": "Human Computer Interaction (HCI)",
-      "badge": "Elite · Top 5%"
+      "badge": "Elite · Top 5%",
+      "credentialUrl": ""
     },
     {
       "issuer": "NPTEL · 2026",
       "name": "Software Testing",
-      "badge": "Verified"
+      "badge": "Verified",
+      "credentialUrl": ""
     },
     {
       "issuer": "NPTEL · 2026",
       "name": "Software Project Management",
-      "badge": "Verified"
+      "badge": "Verified",
+      "credentialUrl": ""
     },
     {
       "issuer": "Infosys Springboard · 2025",
       "name": "Database Management System (Parts 1 & 2)",
-      "badge": "Completed"
+      "badge": "Completed",
+      "credentialUrl": ""
     }
   ],
   "education": [

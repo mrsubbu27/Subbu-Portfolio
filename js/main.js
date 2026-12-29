@@ -83,28 +83,27 @@ function initNavigation() {
     });
   }
 
-  // Highlight active section in floating pill nav
+  // Highlight active section accurately based on scroll position
   const sectionIds = ["home", "about", "skills", "projects", "contact"];
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const id = entry.target.id;
-      navLinks.forEach(link => {
-        link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
-      });
+  const updateActiveNav = () => {
+    const marker = window.scrollY + window.innerHeight * 0.35;
+    let current = "home";
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= marker) current = id;
     });
-  }, { rootMargin: "-40% 0px -45% 0px", threshold: 0 });
-
-  sectionIds.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) spy.observe(el);
-  });
+    if (window.scrollY < 120) current = "home";
+    navLinks.forEach(link => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
+    });
+  };
+  updateActiveNav();
+  window.addEventListener("scroll", updateActiveNav, { passive: true });
 }
 
-// ---------- Scroll Reveal + Skill Bar Animation ----------
+// ---------- Scroll Reveal ----------
 function initReveals() {
   const reveals = document.querySelectorAll(".reveal");
-  const fills = document.querySelectorAll(".skill-fill");
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -116,19 +115,6 @@ function initReveals() {
   }, { threshold: 0.12 });
 
   reveals.forEach(el => observer.observe(el));
-
-  const skillObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const bar = entry.target;
-        const pct = bar.getAttribute("data-level") || "75";
-        bar.style.width = `${pct}%`;
-        skillObserver.unobserve(bar);
-      }
-    });
-  }, { threshold: 0.2 });
-
-  fills.forEach(f => skillObserver.observe(f));
 }
 
 // ---------- 3D Mouse Tilt on Hero Portrait, ID Card & Spotlight on Project Cards ----------
@@ -216,7 +202,7 @@ function init3DEffects() {
 // ---------- Load & Render Portfolio Data ----------
 async function loadData() {
   try {
-    const res = await fetch("data/portfolio.json?v=2", { cache: "no-store" });
+    const res = await fetch("data/portfolio.json?v=4", { cache: "no-store" });
     if (!res.ok) throw new Error("Failed to load portfolio data.");
     const data = await res.json();
     PORTFOLIO_DATA = data;
@@ -271,21 +257,29 @@ function renderAll(data) {
 
   // Social & Email links
   const email = p.email || "konathamsubbuyadav@gmail.com";
-  ["rail-email", "footer-email", "direct-email-link"].forEach(id => {
+  ["rail-email", "hero-email", "footer-email", "direct-email-link"].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
       el.href = `mailto:${email}`;
       if (id === "direct-email-link") el.textContent = email;
     }
   });
-  ["rail-github", "footer-github"].forEach(id => {
+  ["rail-github", "hero-github", "footer-github"].forEach(id => {
     const el = document.getElementById(id);
     if (el && safeUrl(s.github)) el.href = safeUrl(s.github);
   });
-  ["rail-linkedin", "footer-linkedin"].forEach(id => {
+  ["rail-linkedin", "hero-linkedin", "footer-linkedin"].forEach(id => {
     const el = document.getElementById(id);
     if (el && safeUrl(s.linkedin)) el.href = safeUrl(s.linkedin);
   });
+
+  // Hero Verified Highlight Strip
+  const vStrip = document.getElementById("verified-strip");
+  if (vStrip) {
+    vStrip.innerHTML = (data.verifiedHighlights || []).map(item =>
+      `<span class="verified-chip">✓ ${esc(item)}</span>`
+    ).join("");
+  }
 
   // Highlights (About)
   const hiBox = document.getElementById("highlights-container");
@@ -301,24 +295,20 @@ function renderAll(data) {
     `).join("");
   }
 
-  // Skillset
+  // Skillset — Categorized tool cards (no fake proficiency percentages)
   const skillsBox = document.getElementById("skills-container");
   if (skillsBox) {
     skillsBox.innerHTML = (data.skillGroups || []).map(g => `
       <article class="skill-card reveal">
-        <h3>${esc(g.category)}</h3>
-        <div class="skill-list">
-          ${(g.items || []).map(item => `
-            <div>
-              <div class="skill-row-top">
-                <span>${esc(item.name)}</span>
-                <span class="skill-pct">${esc(item.level)}%</span>
-              </div>
-              <div class="skill-track">
-                <div class="skill-fill" data-level="${esc(item.level)}"></div>
-              </div>
-            </div>
-          `).join("")}
+        <div class="skill-card-head">
+          <span class="skill-monogram" aria-hidden="true">${esc(g.code || (g.category || "SK").slice(0, 2).toUpperCase())}</span>
+          <h3>${esc(g.category)}</h3>
+        </div>
+        <div class="skill-chips">
+          ${(g.items || []).map(item => {
+            const name = typeof item === "string" ? item : item.name;
+            return `<span class="skill-chip">${esc(name)}</span>`;
+          }).join("")}
         </div>
       </article>
     `).join("");
@@ -424,7 +414,10 @@ function renderAll(data) {
       <article class="cert-card reveal">
         <span class="cert-issuer">${esc(cert.issuer)}</span>
         <h3>${esc(cert.name)}</h3>
-        ${cert.badge ? `<span class="cert-badge">${esc(cert.badge)}</span>` : ""}
+        <div class="cert-footer">
+          ${cert.badge ? `<span class="cert-badge">${esc(cert.badge)}</span>` : ""}
+          ${safeUrl(cert.credentialUrl) ? `<a class="cert-verify" href="${esc(safeUrl(cert.credentialUrl))}" target="_blank" rel="noopener noreferrer">Verify Credential ↗</a>` : ""}
+        </div>
       </article>
     `).join("");
   }

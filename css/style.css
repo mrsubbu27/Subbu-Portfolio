@@ -290,6 +290,13 @@ button {
   color: var(--white);
 }
 
+.drawer-resume {
+  margin-top: 6px;
+  background: var(--accent);
+  color: var(--white);
+  text-align: center;
+}
+
 /* ---------- Floating Left Social Rail ---------- */
 .social-rail {
   position: fixed;
@@ -550,13 +557,79 @@ button {
   gap: 12px;
 }
 
-.resume-text-link {
-  font-size: 13.5px;
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.hero-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-socials a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--white);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.hero-socials a:hover {
+  background: var(--white);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.hero-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--pill);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 12.5px;
   font-weight: 600;
-  padding: 10px 8px;
-  color: rgba(255, 255, 255, 0.92);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.hero-availability i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.9);
+}
+
+.verified-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.verified-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: var(--white);
 }
 
 /* Cutout Portrait Stage */
@@ -931,64 +1004,55 @@ button {
   border-color: rgba(255, 46, 37, 0.45);
 }
 
-.skill-card h3 {
+.skill-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.skill-monogram {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-weight: 700;
+  background: rgba(255, 46, 37, 0.16);
+  border: 1px solid rgba(255, 46, 37, 0.36);
   color: var(--accent-glow);
-  margin-bottom: 18px;
+  flex-shrink: 0;
 }
 
-.skill-list {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.skill-card h3 {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0;
 }
 
-.skill-row-top {
+.skill-chips {
   display: flex;
-  justify-content: space-between;
-  font-size: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-chip {
+  font-size: 13px;
   font-weight: 500;
-  margin-bottom: 6px;
-}
-
-.skill-pct {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.skill-track {
-  position: relative;
-  height: 4px;
+  padding: 6px 12px;
   border-radius: var(--pill);
-  background: rgba(255, 255, 255, 0.08);
-  overflow: visible;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e6e6eb;
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-.skill-fill {
-  height: 100%;
-  width: 0;
-  border-radius: var(--pill);
-  background: linear-gradient(90deg, var(--accent), var(--accent-glow));
-  position: relative;
-  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.skill-fill::after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--white);
-  box-shadow: 0 0 10px var(--accent);
+.skill-card:hover .skill-chip {
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 /* ---------- 4. PROCESS (Light + Tilted 3D Push-Pin Cards) ---------- */
@@ -1470,6 +1534,13 @@ button {
   margin: 8px 0 12px;
 }
 
+.cert-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .cert-badge {
   display: inline-block;
   font-size: 12px;
@@ -1478,6 +1549,15 @@ button {
   border-radius: var(--pill);
   background: var(--white);
   color: var(--accent);
+}
+
+.cert-verify {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .edu-block {
@@ -1834,7 +1914,9 @@ button {
   .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 18px; }
   .hero-copy { padding-bottom: 12px; }
   .hero-tagline { margin-inline: auto; }
-  .hero-cta { justify-content: center; }
+  .hero-cta,
+  .hero-meta-row,
+  .verified-strip { justify-content: center; }
 
   .hero-stage { justify-content: center; min-height: 360px; }
   .hero-portrait-motion { width: min(92%, 400px); justify-content: center; }
