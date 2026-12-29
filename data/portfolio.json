@@ -3,9 +3,9 @@
     "name": "Konatham Venkata Subrahmanyeswara Rao",
     "nickname": "Subbu",
     "wordmark": "subbu",
-    "greeting": "Hi, I'm Subbu,",
+    "greeting": "Hi, I'm Subbu",
     "headline": "Aspiring AI Engineer",
-    "tagline": "Focused on Generative AI, Agentic AI, and AI Application Development — building data-driven software, ETL pipelines, and intelligent workflows with Python and SQL.",
+    "tagline": "I build AI applications and data pipelines with Python and SQL, with a focus on generative and agentic AI.",
     "aboutLead": "I'm Subbu — Konatham Venkata Subrahmanyeswara Rao, a final-year B.Tech Information Technology undergraduate at Dhanekula Institute of Engineering and Technology (8.43 CGPA).",
     "about": "Aspiring AI Engineer focused on Generative AI, Agentic AI, and AI Application Development. Currently completing hands-on training at Calibo AI Academy — building practical skills across Python analytics, ETL pipelines, LLMs, prompt engineering, and deployed AI/data applications.",
     "location": "Vijayawada, Andhra Pradesh, India",
@@ -46,10 +46,10 @@
     "status": "AVAILABLE"
   },
   "verifiedHighlights": [
-    "Python · SQL · ML",
+    "1st Prize · Manthan Hackathon",
     "50K-Row MySQL ETL",
-    "Deployed Live Demos",
-    "Documented on GitHub"
+    "NPTEL HCI · Top 5%",
+    "Python · SQL · ML"
   ],
   "skillGroups": [
     {
