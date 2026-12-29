@@ -202,7 +202,7 @@ function init3DEffects() {
 // ---------- Load & Render Portfolio Data ----------
 async function loadData() {
   try {
-    const res = await fetch("data/portfolio.json?v=4", { cache: "no-store" });
+    const res = await fetch("data/portfolio.json?v=5", { cache: "no-store" });
     if (!res.ok) throw new Error("Failed to load portfolio data.");
     const data = await res.json();
     PORTFOLIO_DATA = data;
