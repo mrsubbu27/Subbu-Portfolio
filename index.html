@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 
@@ -82,8 +82,6 @@
 
     <!-- 1. HERO (Vibrant Coral-Red + Cutout Portrait + Voice Intro Button) -->
     <section id="home" class="hero section-accent">
-      <span class="sparkle sparkle-1" aria-hidden="true">✦</span>
-      <span class="sparkle sparkle-2" aria-hidden="true">✦</span>
       <div class="hero-glow" aria-hidden="true"></div>
 
       <div class="hero-inner">
@@ -102,7 +100,7 @@
           </div>
         </div>
 
-        <div class="hero-stage">
+        <div class="hero-stage" id="hero-stage">
           <!-- Floating Voice Intro Play/Pause Control -->
           <button class="voice-orb" id="voice-btn" type="button" aria-label="Play voice introduction">
             <span class="voice-ring" aria-hidden="true"></span>
@@ -112,15 +110,17 @@
           </button>
           <audio id="intro-audio" src="assets/intro.mp3" preload="metadata"></audio>
 
-          <img
-            id="hero-photo"
-            src="assets/subbu_hero.webp"
-            alt="Subbu smiling at his laptop"
-            class="hero-portrait"
-            width="864"
-            height="1152"
-            decoding="async"
-          >
+          <div class="hero-portrait-motion" id="hero-portrait-motion">
+            <img
+              id="hero-photo"
+              src="assets/subbu_hero.webp?v=2"
+              alt="Subbu smiling at his laptop"
+              class="hero-portrait"
+              width="825"
+              height="1100"
+              decoding="async"
+            >
+          </div>
         </div>
       </div>
 
@@ -134,7 +134,6 @@
 
     <!-- 2. ABOUT (3D Swinging Lanyard ID Card + Bio + 3 Highlights) -->
     <section id="about" class="about section-accent-deep">
-      <span class="sparkle sparkle-3" aria-hidden="true">✦</span>
       <div class="container about-grid">
 
         <!-- 3D Hanging ID Badge -->
@@ -295,7 +294,6 @@
 
     <!-- 8. CERTIFICATIONS & EDUCATION (Bold Accent Theme) -->
     <section id="certifications" class="certifications section-accent">
-      <span class="sparkle sparkle-4" aria-hidden="true">✦</span>
       <div class="container">
         <div class="section-head center reveal">
           <p class="eyebrow light">Verified Credentials</p>
@@ -413,6 +411,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=2"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 const ICONS = {
   cap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
   trophy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 5h12v4a6 6 0 0 1-12 0V5Z"/><path d="M12 15v4M8 21h8"/></svg>`,
-  sparkles: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="m12 3-1.9 5.8L4 11l6.1 2.2L12 19l1.9-5.8L20 11l-6.1-2.2L12 3Z"/></svg>`,
+  sparkles: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>`,
   target: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
   chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>`,
   users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14a5.5 5.5 0 0 1 4.5 6"/></svg>`,
@@ -131,7 +131,62 @@ function initReveals() {
   fills.forEach(f => skillObserver.observe(f));
 }
 
-// ---------- 3D Mouse Tilt on ID Card & Spotlight on Project Cards ----------
+// ---------- 3D Mouse Tilt on Hero Portrait, ID Card & Spotlight on Project Cards ----------
+function initHeroParallax() {
+  if (window.matchMedia("(pointer: coarse)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const hero = document.getElementById("home");
+  const motionEl = document.getElementById("hero-portrait-motion");
+  if (!hero || !motionEl) return;
+
+  let tx = 0, ty = 0, rx = 0, ry = 0;
+  let cx = 0, cy = 0, crx = 0, cry = 0;
+  let rafId = null;
+
+  const animate = () => {
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    crx += (rx - crx) * 0.08;
+    cry += (ry - cry) * 0.08;
+
+    motionEl.style.transform =
+      `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0) rotateY(${cry.toFixed(2)}deg) rotateX(${crx.toFixed(2)}deg)`;
+
+    const settled =
+      Math.abs(tx - cx) < 0.05 &&
+      Math.abs(ty - cy) < 0.05 &&
+      Math.abs(rx - crx) < 0.02 &&
+      Math.abs(ry - cry) < 0.02;
+
+    if (!settled) {
+      rafId = requestAnimationFrame(animate);
+    } else {
+      rafId = null;
+    }
+  };
+
+  const kick = () => {
+    if (!rafId) rafId = requestAnimationFrame(animate);
+  };
+
+  hero.addEventListener("mousemove", e => {
+    const rect = hero.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    tx = nx * 18;
+    ty = ny * 10;
+    ry = nx * 6;
+    rx = -ny * 4;
+    kick();
+  });
+
+  hero.addEventListener("mouseleave", () => {
+    tx = 0; ty = 0; rx = 0; ry = 0;
+    kick();
+  });
+}
+
 function init3DEffects() {
   if (window.matchMedia("(pointer: coarse)").matches) return;
 
@@ -161,7 +216,7 @@ function init3DEffects() {
 // ---------- Load & Render Portfolio Data ----------
 async function loadData() {
   try {
-    const res = await fetch("data/portfolio.json");
+    const res = await fetch("data/portfolio.json?v=2", { cache: "no-store" });
     if (!res.ok) throw new Error("Failed to load portfolio data.");
     const data = await res.json();
     PORTFOLIO_DATA = data;
@@ -200,7 +255,7 @@ function renderAll(data) {
   }
 
   const heroPhoto = document.getElementById("hero-photo");
-  if (heroPhoto && p.heroPhoto) heroPhoto.src = p.heroPhoto;
+  if (heroPhoto && p.heroPhoto) heroPhoto.src = `${p.heroPhoto}?v=2`;
   const idPhoto = document.getElementById("id-photo");
   if (idPhoto && p.idPhoto) idPhoto.src = p.idPhoto;
 
@@ -549,6 +604,7 @@ function initClock() {
 // ---------- Boot ----------
 initSplash();
 initNavigation();
+initHeroParallax();
 initVoiceIntro();
 initContact();
 initClock();
