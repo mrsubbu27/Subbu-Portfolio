@@ -1,390 +1,555 @@
-// =====================================
-// 1. LOAD PORTFOLIO DATA
-// =====================================
+/* ============================================================
+   SUBBU PORTFOLIO — Interactive Logic & Dynamic JSON Rendering
+   ============================================================ */
 
-async function loadPortfolio() {
-    try {
-        let response = await fetch("data/portfolio.json");
+const ICONS = {
+  cap: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+  trophy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 5h12v4a6 6 0 0 1-12 0V5Z"/><path d="M12 15v4M8 21h8"/></svg>`,
+  sparkles: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="m12 3-1.9 5.8L4 11l6.1 2.2L12 19l1.9-5.8L20 11l-6.1-2.2L12 3Z"/></svg>`,
+  target: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
+  chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>`,
+  users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14a5.5 5.5 0 0 1 4.5 6"/></svg>`,
+  bolt: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/></svg>`
+};
 
-        if (!response.ok) {
-            response = await fetch("portfolio.json");
-        }
-
-        if (!response.ok) {
-            throw new Error("Unable to load portfolio data.");
-        }
-
-        const data = await response.json();
-
-        displayProfile(data.profile);
-        displaySkills(data.skills || []);
-        displayExperience(data.experience || []);
-        displayProjects(data.projects || []);
-        displayTraining(data.trainingAssignments || []);
-        displayCertifications(data.certifications || []);
-        displayEducation(data.education || []);
-        displayContact(data.social || {}, data.profile || {});
-
-    } catch (error) {
-        console.error("Portfolio loading error:", error);
-
-        const main = document.querySelector(".main-content");
-        if (main) {
-            main.innerHTML =
-                "<p>Unable to load portfolio information. Please check your JSON file and run the website using Live Server.</p>";
-        }
-    }
+function esc(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
+function safeUrl(url) {
+  if (!url) return "";
+  try {
+    const parsed = new URL(url, window.location.href);
+    return ["http:", "https:", "mailto:"].includes(parsed.protocol) ? parsed.href : "";
+  } catch {
+    return "";
+  }
+}
 
-// =====================================
-// 2. DISPLAY PROFILE INFORMATION
-// =====================================
+let PORTFOLIO_DATA = null;
 
-function displayProfile(profile) {
-    if (!profile) return;
+// ---------- Splash Intro ----------
+function initSplash() {
+  const splash = document.getElementById("splash");
+  if (!splash) return;
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced) {
+    splash.remove();
+    return;
+  }
+  setTimeout(() => {
+    splash.classList.add("done");
+    setTimeout(() => splash.remove(), 500);
+  }, 850);
+}
 
-    const setText = (id, value) => {
-        const el = document.getElementById(id);
-        if (el && value) el.textContent = value;
+// ---------- Navbar Scroll, Active Spy & Mobile Drawer ----------
+function initNavigation() {
+  const header = document.getElementById("site-header");
+  const toggle = document.getElementById("menu-toggle");
+  const drawer = document.getElementById("mobile-drawer");
+  const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+
+  const onScroll = () => {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 56);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  if (toggle && drawer) {
+    const closeDrawer = () => {
+      drawer.classList.remove("open");
+      toggle.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      drawer.setAttribute("aria-hidden", "true");
     };
 
-    setText("nav-name", profile.nickname);
-    setText("home-greeting", profile.greeting);
-    setText("home-fullname", profile.name);
-    setText("home-headline", profile.headline);
-    setText("home-tagline", profile.tagline);
-    setText("about-description", profile.about);
+    toggle.addEventListener("click", () => {
+      const open = !drawer.classList.contains("open");
+      drawer.classList.toggle("open", open);
+      toggle.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      drawer.setAttribute("aria-hidden", String(!open));
+    });
 
-    const photo = document.getElementById("profile-photo");
-    if (photo && profile.photo) {
-        photo.src = profile.photo;
-        photo.alt = (profile.nickname || "Subbu") + "'s profile photo";
-    }
+    drawer.querySelectorAll("a").forEach(link => link.addEventListener("click", closeDrawer));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeDrawer();
+    });
+  }
+
+  // Highlight active section in floating pill nav
+  const sectionIds = ["home", "about", "skills", "projects", "contact"];
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const id = entry.target.id;
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+      });
+    });
+  }, { rootMargin: "-40% 0px -45% 0px", threshold: 0 });
+
+  sectionIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) spy.observe(el);
+  });
 }
 
+// ---------- Scroll Reveal + Skill Bar Animation ----------
+function initReveals() {
+  const reveals = document.querySelectorAll(".reveal");
+  const fills = document.querySelectorAll(".skill-fill");
 
-// =====================================
-// 3. DISPLAY SKILLS
-// =====================================
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
 
-function displaySkills(skills) {
-    const container = document.getElementById("skills-container");
-    if (!container) return;
+  reveals.forEach(el => observer.observe(el));
 
-    container.innerHTML = "";
+  const skillObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const bar = entry.target;
+        const pct = bar.getAttribute("data-level") || "75";
+        bar.style.width = `${pct}%`;
+        skillObserver.unobserve(bar);
+      }
+    });
+  }, { threshold: 0.2 });
 
-    skills.forEach(skill => {
-        const card = document.createElement("div");
-        card.className = "card";
+  fills.forEach(f => skillObserver.observe(f));
+}
 
-        card.innerHTML = `
-            <h3>${skill.category}</h3>
+// ---------- 3D Mouse Tilt on ID Card & Spotlight on Project Cards ----------
+function init3DEffects() {
+  if (window.matchMedia("(pointer: coarse)").matches) return;
+
+  const idCard = document.querySelector(".id-card");
+  if (idCard) {
+    const maxTilt = Number(idCard.getAttribute("data-tilt")) || 12;
+    idCard.addEventListener("mousemove", e => {
+      const rect = idCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      idCard.style.transform = `rotateY(${x * maxTilt * 2}deg) rotateX(${-y * maxTilt * 2}deg) scale(1.03)`;
+    });
+    idCard.addEventListener("mouseleave", () => {
+      idCard.style.transform = "";
+    });
+  }
+
+  document.querySelectorAll(".project-card").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+      card.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+    });
+  });
+}
+
+// ---------- Load & Render Portfolio Data ----------
+async function loadData() {
+  try {
+    const res = await fetch("data/portfolio.json");
+    if (!res.ok) throw new Error("Failed to load portfolio data.");
+    const data = await res.json();
+    PORTFOLIO_DATA = data;
+    renderAll(data);
+    initReveals();
+    init3DEffects();
+  } catch (err) {
+    console.error("Portfolio data error:", err);
+  }
+}
+
+function renderAll(data) {
+  const p = data.profile || {};
+  const s = data.social || {};
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val) el.textContent = val;
+  };
+
+  setText("nav-brand", p.nickname);
+  setText("hero-greeting", p.greeting);
+  setText("hero-headline", p.headline);
+  setText("hero-tagline", p.tagline);
+  setText("about-lead", p.aboutLead);
+  setText("about-body", p.about);
+  setText("id-fullname", p.nickname);
+  setText("footer-location", p.location);
+  setText("footer-availability", p.availability);
+  setText("footer-wordmark", p.wordmark || "subbu");
+
+  if (data.idBadge) {
+    setText("id-role", data.idBadge.role);
+    setText("id-code", data.idBadge.code);
+    setText("id-campus", data.idBadge.campus);
+    setText("id-status", data.idBadge.status);
+  }
+
+  const heroPhoto = document.getElementById("hero-photo");
+  if (heroPhoto && p.heroPhoto) heroPhoto.src = p.heroPhoto;
+  const idPhoto = document.getElementById("id-photo");
+  if (idPhoto && p.idPhoto) idPhoto.src = p.idPhoto;
+
+  const audioEl = document.getElementById("intro-audio");
+  if (audioEl && p.introAudio) audioEl.src = p.introAudio;
+
+  // Resume link (only visible when provided so there's never a 404)
+  const resumeLink = document.getElementById("resume-link");
+  if (resumeLink && p.resume) {
+    resumeLink.href = p.resume;
+    resumeLink.classList.remove("hidden");
+  }
+
+  // Social & Email links
+  const email = p.email || "konathamsubbuyadav@gmail.com";
+  ["rail-email", "footer-email", "direct-email-link"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.href = `mailto:${email}`;
+      if (id === "direct-email-link") el.textContent = email;
+    }
+  });
+  ["rail-github", "footer-github"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && safeUrl(s.github)) el.href = safeUrl(s.github);
+  });
+  ["rail-linkedin", "footer-linkedin"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && safeUrl(s.linkedin)) el.href = safeUrl(s.linkedin);
+  });
+
+  // Highlights (About)
+  const hiBox = document.getElementById("highlights-container");
+  if (hiBox) {
+    hiBox.innerHTML = (data.highlights || []).map(h => `
+      <div class="highlight-pill">
+        <span class="highlight-icon" aria-hidden="true">${ICONS[h.icon] || ICONS.sparkles}</span>
+        <div>
+          <strong>${esc(h.label)}</strong>
+          <span>${esc(h.sub)}</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // Skillset
+  const skillsBox = document.getElementById("skills-container");
+  if (skillsBox) {
+    skillsBox.innerHTML = (data.skillGroups || []).map(g => `
+      <article class="skill-card reveal">
+        <h3>${esc(g.category)}</h3>
+        <div class="skill-list">
+          ${(g.items || []).map(item => `
             <div>
-                ${(skill.items || []).map(item =>
-                    `<span class="tag">${item}</span>`
-                ).join("")}
+              <div class="skill-row-top">
+                <span>${esc(item.name)}</span>
+                <span class="skill-pct">${esc(item.level)}%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-level="${esc(item.level)}"></div>
+              </div>
             </div>
-        `;
+          `).join("")}
+        </div>
+      </article>
+    `).join("");
+  }
 
-        container.appendChild(card);
-    });
+  // Process (Tilted 3D Push-Pin Cards)
+  const procBox = document.getElementById("process-container");
+  if (procBox) {
+    procBox.innerHTML = (data.process || []).map(step => `
+      <article class="pin-card tone-${step.tone === "red" ? "red" : "light"} reveal">
+        <span class="pin-dot" aria-hidden="true"></span>
+        <p class="pin-step">${esc(step.step)}</p>
+        <h3>${esc(step.title)}</h3>
+        <p>${esc(step.description)}</p>
+      </article>
+    `).join("");
+  }
+
+  // Featured Projects
+  const featBox = document.getElementById("featured-projects");
+  if (featBox) {
+    featBox.innerHTML = (data.featuredProjects || []).map(proj => `
+      <article class="project-card reveal">
+        <div class="project-top">
+          <span class="project-badge">${esc(proj.badge)}</span>
+          <span class="status-pill">${esc(proj.status)}</span>
+        </div>
+        <h3>${esc(proj.name)}</h3>
+        <p class="project-summary">${esc(proj.summary)}</p>
+        ${proj.metrics?.length ? `
+          <div class="metric-row">
+            ${proj.metrics.map(m => `<span class="metric-chip">${esc(m)}</span>`).join("")}
+          </div>` : ""}
+        <div class="tag-row">
+          ${(proj.technologies || []).map(t => `<span class="tech-tag">${esc(t)}</span>`).join("")}
+        </div>
+        <div class="project-actions">
+          ${safeUrl(proj.github) ? `<a href="${esc(safeUrl(proj.github))}" target="_blank" rel="noopener noreferrer" class="btn btn-white">GitHub ↗</a>` : ""}
+          ${safeUrl(proj.demo) ? `<a href="${esc(safeUrl(proj.demo))}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Live Demo ↗</a>` : ""}
+          ${proj.demoNote ? `<span class="demo-note">${esc(proj.demoNote)}</span>` : ""}
+        </div>
+      </article>
+    `).join("");
+  }
+
+  // Lab & Ongoing Projects
+  const labsBox = document.getElementById("lab-projects");
+  if (labsBox) {
+    labsBox.innerHTML = (data.labProjects || []).map(item => `
+      <article class="lab-card reveal">
+        <div>
+          <div class="lab-head">
+            <span class="lab-cat">${esc(item.category)}</span>
+            <span class="lab-status">${esc(item.status)}</span>
+          </div>
+          <h4>${esc(item.name)}</h4>
+          <p>${esc(item.description)}</p>
+        </div>
+        ${safeUrl(item.github)
+          ? `<a class="lab-link" href="${esc(safeUrl(item.github))}" target="_blank" rel="noopener noreferrer">View Repository →</a>`
+          : `<span class="lab-status">In Planning</span>`}
+      </article>
+    `).join("");
+  }
+
+  // Experience
+  const expBox = document.getElementById("experience-container");
+  if (expBox) {
+    expBox.innerHTML = (data.experience || []).map(item => `
+      <article class="exp-card reveal">
+        <div>
+          <span class="exp-type">${esc(item.type)}</span>
+          <h3>${esc(item.title)}</h3>
+          <p class="exp-org">${esc(item.organization)}</p>
+          <p class="exp-desc">${esc(item.description)}</p>
+        </div>
+        <div class="exp-tags">
+          ${(item.skills || []).map(sk => `<span class="exp-tag">${esc(sk)}</span>`).join("")}
+        </div>
+      </article>
+    `).join("");
+  }
+
+  // Achievements & Engagement
+  const engBox = document.getElementById("engagement-container");
+  if (engBox) {
+    engBox.innerHTML = (data.engagement || []).map(item => `
+      <article class="eng-row reveal">
+        <span class="eng-badge">${esc(item.role)}</span>
+        <div>
+          <h3>${esc(item.title)}</h3>
+          <p class="eng-org">${esc(item.org)}</p>
+          <p>${esc(item.description)}</p>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  // Certifications
+  const certBox = document.getElementById("certifications-container");
+  if (certBox) {
+    certBox.innerHTML = (data.certifications || []).map(cert => `
+      <article class="cert-card reveal">
+        <span class="cert-issuer">${esc(cert.issuer)}</span>
+        <h3>${esc(cert.name)}</h3>
+        ${cert.badge ? `<span class="cert-badge">${esc(cert.badge)}</span>` : ""}
+      </article>
+    `).join("");
+  }
+
+  // Education
+  const eduBox = document.getElementById("education-container");
+  if (eduBox) {
+    eduBox.innerHTML = (data.education || []).map(ed => `
+      <article class="edu-card reveal">
+        <span class="edu-duration">${esc(ed.duration)}</span>
+        <h4>${esc(ed.degree)}</h4>
+        <p>${esc(ed.institution)}</p>
+        <p>${esc(ed.location)}</p>
+        <span class="edu-score">${esc(ed.score)}</span>
+      </article>
+    `).join("");
+  }
+
+  // Soft Skills
+  const softBox = document.getElementById("soft-skills-container");
+  if (softBox) {
+    softBox.innerHTML = (data.softSkills || []).map(sk => `
+      <article class="soft-card reveal">
+        <span class="soft-icon" aria-hidden="true">${ICONS[sk.icon] || ICONS.sparkles}</span>
+        <h3>${esc(sk.title)}</h3>
+        <p>${esc(sk.description)}</p>
+      </article>
+    `).join("");
+  }
 }
 
-
-// =====================================
-// 4. DISPLAY EXPERIENCE
-// =====================================
-
-function displayExperience(experience) {
-    const container = document.getElementById("experience-container");
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    experience.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "card";
-
-        card.innerHTML = `
-            <h3>${item.title}</h3>
-            <p><strong>${item.organization}</strong></p>
-            <p>${item.type || ""}</p>
-            <p>${item.description || ""}</p>
-        `;
-
-        container.appendChild(card);
-    });
-}
-
-
-// =====================================
-// 5. DISPLAY PROJECTS
-// =====================================
-
-function displayProjects(projects) {
-    const container = document.getElementById("projects-container");
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    projects.forEach(project => {
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const technologies = (project.technologies || [])
-            .map(tech => `<span class="tag">${tech}</span>`)
-            .join("");
-
-        const githubLink = project.github
-            ? `<a href="${project.github}" target="_blank" rel="noopener noreferrer">GitHub →</a>`
-            : "";
-
-        const demoLink = project.demo
-            ? `<a href="${project.demo}" target="_blank" rel="noopener noreferrer">Live Demo →</a>`
-            : "";
-
-        card.innerHTML = `
-            <span class="section-label">${project.category}</span>
-            <h3>${project.name}</h3>
-            <p>${project.description}</p>
-            ${technologies ? `<div>${technologies}</div>` : ""}
-            <p style="margin-top: 10px;"><strong>Status:</strong> ${project.status}</p>
-            <div class="card-links">
-                ${githubLink}
-                ${demoLink}
-            </div>
-        `;
-
-        container.appendChild(card);
-    });
-}
-
-
-// =====================================
-// 6. DISPLAY TRAINING ASSIGNMENTS
-// =====================================
-
-function displayTraining(assignments) {
-    const container = document.getElementById("training-container");
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    assignments.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const technologies = (item.technologies || [])
-            .map(tech => `<span class="tag">${tech}</span>`)
-            .join("");
-
-        const githubLink = item.github
-            ? `<a href="${item.github}" target="_blank" rel="noopener noreferrer">View on GitHub →</a>`
-            : "";
-
-        card.innerHTML = `
-            <h3>${item.name}</h3>
-            <p><strong>${item.category}</strong></p>
-            <p>${item.description}</p>
-            <div>${technologies}</div>
-            <div class="card-links">
-                ${githubLink}
-            </div>
-        `;
-
-        container.appendChild(card);
-    });
-}
-
-
-// =====================================
-// 7. DISPLAY CERTIFICATIONS
-// =====================================
-
-function displayCertifications(certifications) {
-    const container = document.getElementById("certifications-container");
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    certifications.forEach(cert => {
-        const card = document.createElement("div");
-        card.className = "card";
-
-        card.innerHTML = `
-            <span class="section-label">${cert.issuer} • ${cert.year}</span>
-            <h3>${cert.name}</h3>
-            ${cert.note ? `<span class="tag">${cert.note}</span>` : ""}
-        `;
-
-        container.appendChild(card);
-    });
-}
-
-
-// =====================================
-// 8. DISPLAY EDUCATION
-// =====================================
-
-function displayEducation(education) {
-    const container = document.getElementById("education-container");
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    education.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "card";
-
-        card.innerHTML = `
-            <h3>${item.degree}</h3>
-            <p><strong>${item.field}</strong></p>
-            <p>${item.institution}</p>
-            <p>${item.location}</p>
-            <p>${item.duration}</p>
-            <p><strong>CGPA / Score:</strong> ${item.cgpa}</p>
-            ${item.note ? `<p>${item.note}</p>` : ""}
-        `;
-
-        container.appendChild(card);
-    });
-}
-
-
-// =====================================
-// 9. DISPLAY CONTACT LINKS
-// =====================================
-
-function displayContact(social, profile) {
-    const container = document.getElementById("contact-container");
-    if (!container) return;
-
-    const email = profile.email || "konathamsubbuyadav@gmail.com";
-
-    container.innerHTML = `
-        ${social.github ? `<a href="${social.github}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}
-        ${social.linkedin ? `<a href="${social.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>` : ""}
-        <a href="mailto:${email}">Email Me</a>
-    `;
-}
-
-
-// =====================================
-// 10. SECTION NAVIGATION
-// =====================================
-
-const navigationButtons = document.querySelectorAll(".nav-btn");
-const sections = document.querySelectorAll(".content-section");
-
-function showSection(sectionId) {
-    const targetSection = document.getElementById(sectionId);
-    if (!targetSection) return;
-
-    sections.forEach(section => section.classList.remove("active"));
-    navigationButtons.forEach(button => button.classList.remove("active"));
-
-    targetSection.classList.add("active");
-
-    const activeButton = document.querySelector(`.nav-btn[data-section="${sectionId}"]`);
-    if (activeButton) activeButton.classList.add("active");
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-navigationButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        showSection(button.getAttribute("data-section"));
-    });
-});
-
-document.querySelectorAll("[data-go]").forEach(button => {
-    button.addEventListener("click", () => {
-        showSection(button.getAttribute("data-go"));
-    });
-});
-
-
-// =====================================
-// 11. VOICE INTRO PLAYER (Web Speech API + MP3 support)
-// =====================================
-
+// ---------- Voice Intro Player (MP3 + Web Speech fallback) ----------
 function initVoiceIntro() {
-    const audioBtn = document.getElementById("intro-audio-btn");
-    const audioEl = document.getElementById("intro-audio");
-    const playIcon = document.getElementById("play-icon");
-    const audioLabel = document.getElementById("audio-label");
+  const btn = document.getElementById("voice-btn");
+  const audio = document.getElementById("intro-audio");
+  const icon = document.getElementById("voice-icon");
+  const label = document.getElementById("voice-label");
+  if (!btn) return;
 
-    if (!audioBtn) return;
+  const setIdle = () => {
+    btn.classList.remove("playing");
+    btn.setAttribute("aria-label", "Play voice introduction");
+    if (icon) icon.textContent = "▶";
+    if (label) label.textContent = "PLAY INTRO";
+  };
 
-    const introText = "Hi, I'm Subbu — Konatham Venkata Subrahmanyeswara Rao, a final-year B.Tech Information Technology student at Dhanekula Institute of Engineering and Technology. I build data-driven applications using Python, Java, and MySQL. Feel free to explore my projects and connect with me!";
+  const setPlaying = () => {
+    btn.classList.add("playing");
+    btn.setAttribute("aria-label", "Pause voice introduction");
+    if (icon) icon.textContent = "❚❚";
+    if (label) label.textContent = "PLAYING";
+  };
 
-    function resetButton() {
-        audioBtn.classList.remove("playing");
-        playIcon.textContent = "▶";
-        audioLabel.textContent = "Hear My Intro";
+  const speakFallback = () => {
+    if (!("speechSynthesis" in window)) {
+      if (label) label.textContent = "NO AUDIO";
+      return;
     }
+    const text = PORTFOLIO_DATA?.profile?.introSpeech ||
+      "Hi, I'm Subbu — a final-year B.Tech Information Technology student building data-driven applications and AI software using Python, Java, and MySQL.";
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.98;
+    u.onstart = setPlaying;
+    u.onend = setIdle;
+    u.onerror = setIdle;
+    window.speechSynthesis.speak(u);
+  };
 
-    audioBtn.addEventListener("click", () => {
-        // If already speaking, stop it
-        if (window.speechSynthesis.speaking) {
-            window.speechSynthesis.cancel();
-            resetButton();
-            return;
-        }
-
-        // If MP3 is playing, pause it
-        if (audioEl && !audioEl.paused) {
-            audioEl.pause();
-            resetButton();
-            return;
-        }
-
-        // Try MP3 first; if missing, use built-in browser voice
-        if (audioEl) {
-            audioEl.play().then(() => {
-                audioBtn.classList.add("playing");
-                playIcon.textContent = "❚❚";
-                audioLabel.textContent = "Playing Intro...";
-            }).catch(() => {
-                speakWithBrowser();
-            });
-        } else {
-            speakWithBrowser();
-        }
-    });
-
-    function speakWithBrowser() {
-        if (!("speechSynthesis" in window)) {
-            audioLabel.textContent = "Voice not supported";
-            return;
-        }
-
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(introText);
-        utterance.rate = 0.98;
-        utterance.pitch = 1.0;
-
-        utterance.onstart = () => {
-            audioBtn.classList.add("playing");
-            playIcon.textContent = "❚❚";
-            audioLabel.textContent = "Playing Intro...";
-        };
-
-        utterance.onend = resetButton;
-        utterance.onerror = resetButton;
-
-        window.speechSynthesis.speak(utterance);
+  btn.addEventListener("click", () => {
+    if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+      setIdle();
+      return;
     }
-
-    if (audioEl) {
-        audioEl.addEventListener("ended", resetButton);
+    if (audio && !audio.paused) {
+      audio.pause();
+      setIdle();
+      return;
     }
+    if (audio) {
+      audio.play().then(setPlaying).catch(speakFallback);
+    } else {
+      speakFallback();
+    }
+  });
+
+  if (audio) {
+    audio.addEventListener("ended", setIdle);
+  }
 }
 
-// =====================================
-// 12. START PORTFOLIO
-// =====================================
+// ---------- Copy Email & Contact Form ----------
+function initContact() {
+  const copyBtn = document.getElementById("copy-email-btn");
+  const copyText = document.getElementById("copy-email-text");
+  const form = document.getElementById("contact-form");
+  const submitBtn = document.getElementById("submit-btn");
+  const hint = document.getElementById("form-hint");
 
+  const getEmail = () => PORTFOLIO_DATA?.profile?.email || "konathamsubbuyadav@gmail.com";
+
+  if (copyBtn && copyText) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(getEmail());
+        copyText.textContent = "Copied ✓";
+        setTimeout(() => (copyText.textContent = "Copy Email"), 2000);
+      } catch {
+        copyText.textContent = getEmail();
+      }
+    });
+  }
+
+  if (form && submitBtn) {
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const fd = new FormData(form);
+      const name = `${fd.get("firstName") || ""} ${fd.get("lastName") || ""}`.trim();
+      const email = String(fd.get("email") || "").trim();
+      const message = String(fd.get("message") || "").trim();
+      const endpoint = PORTFOLIO_DATA?.formEndpoint || "";
+
+      // Live form backend if configured (e.g., Formspree / Web3Forms)
+      if (endpoint) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ name, email, message })
+          });
+          if (!res.ok) throw new Error("Submit failed");
+          form.reset();
+          if (hint) hint.textContent = "Message sent! I'll get back to you soon.";
+          submitBtn.textContent = "Sent ✓";
+        } catch {
+          if (hint) hint.textContent = `Could not send directly — please email ${getEmail()}.`;
+          submitBtn.textContent = "Send Message →";
+        } finally {
+          submitBtn.disabled = false;
+        }
+        return;
+      }
+
+      // Zero-backend graceful fallback: open pre-filled email draft
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Hi Subbu,\n\n${message}\n\n— ${name} (${email})`);
+      window.location.href = `mailto:${getEmail()}?subject=${subject}&body=${body}`;
+      if (hint) hint.textContent = "Opening your email app with your message ready to send!";
+    });
+  }
+}
+
+// ---------- Live IST Clock (Footer) ----------
+function initClock() {
+  const el = document.getElementById("ist-clock");
+  if (!el) return;
+  const tick = () => {
+    el.textContent = new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    }).format(new Date()).toUpperCase();
+  };
+  tick();
+  setInterval(tick, 30000);
+}
+
+// ---------- Boot ----------
+initSplash();
+initNavigation();
 initVoiceIntro();
-loadPortfolio();
+initContact();
+initClock();
+loadData();

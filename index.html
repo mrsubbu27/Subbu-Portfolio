@@ -1,169 +1,418 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Subbu's personal portfolio showcasing education, skills, projects, certifications, and technical training.">
-    <title>Subbu | Personal Portfolio</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subbu — AI/ML &amp; Data Analytics Portfolio</title>
+  <meta name="description" content="Konatham Venkata Subrahmanyeswara Rao (Subbu) — Final-year B.Tech IT student building data-driven applications, ETL pipelines, and AI/ML solutions.">
+  <meta name="theme-color" content="#ff2e25">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Subbu — AI/ML &amp; Data Analytics Portfolio">
+  <meta property="og:description" content="Final-year B.Tech IT student building Python ETL pipelines, ML dashboards, and intelligent software.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mrsubbu27.github.io/Subbu-Portfolio/">
+  <meta property="og:image" content="https://mrsubbu27.github.io/Subbu-Portfolio/assets/id_photo.webp">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- Top Navigation Bar -->
-    <header class="navbar">
-        <div class="nav-brand">
-            <span class="brand-icon">S</span>
-            <span id="nav-name">Subbu</span>
+  <!-- Intro Splash (<= 0.9s) -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <span class="splash-name">Subbu</span>
+      <span class="splash-dot">.</span>
+    </div>
+  </div>
+
+  <!-- Minimal Floating Pill Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="nav-pill">
+      <a href="#home" class="brand" aria-label="Subbu Home">
+        <span class="brand-mark">S</span>
+        <span class="brand-text" id="nav-brand">Subbu</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn-hire">Hire Me</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#home" class="drawer-link">Home</a>
+    <a href="#about" class="drawer-link">About</a>
+    <a href="#skills" class="drawer-link">Skills</a>
+    <a href="#projects" class="drawer-link">Projects</a>
+    <a href="#experience" class="drawer-link">Experience</a>
+    <a href="#contact" class="drawer-link">Contact</a>
+  </div>
+
+  <!-- Floating Left Social Rail (desktop) -->
+  <aside class="social-rail" aria-label="Social links">
+    <a id="rail-github" href="https://github.com/mrsubbu27" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.82.58A12 12 0 0 0 12 .5Z"/></svg>
+    </a>
+    <a id="rail-linkedin" href="https://www.linkedin.com/in/konatham-rao/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+    </a>
+    <a id="rail-email" href="mailto:konathamsubbuyadav@gmail.com" aria-label="Email" title="Email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+    </a>
+  </aside>
+
+  <main>
+
+    <!-- 1. HERO (Vibrant Coral-Red + Cutout Portrait + Voice Intro Button) -->
+    <section id="home" class="hero section-accent">
+      <span class="sparkle sparkle-1" aria-hidden="true">✦</span>
+      <span class="sparkle sparkle-2" aria-hidden="true">✦</span>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <p class="hero-kicker" id="hero-kicker">AI/ML &amp; Data Analytics · 2027</p>
+          <h1 class="hero-title" id="hero-greeting">Hi, I'm Subbu,</h1>
+          <p class="hero-subtitle" id="hero-headline">Final-Year B.Tech IT Student · AI/ML &amp; Data Analytics</p>
+          <p class="hero-tagline" id="hero-tagline">
+            I build data-driven applications, ETL pipelines, and intelligent software using Python, SQL, Java, and modern AI workflows.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-white">View My Work</a>
+            <a href="#contact" class="btn btn-ghost">Contact Me</a>
+            <a id="resume-link" href="#" class="resume-text-link hidden" download>↓ Download Resume</a>
+          </div>
         </div>
 
-        <nav class="navigation">
-            <button class="nav-btn active" data-section="home">Home</button>
-            <button class="nav-btn" data-section="about">About</button>
-            <button class="nav-btn" data-section="skills">Skills</button>
-            <button class="nav-btn" data-section="experience">Experience</button>
-            <button class="nav-btn" data-section="projects">Projects</button>
-            <button class="nav-btn" data-section="training">Training</button>
-            <button class="nav-btn" data-section="certifications">Certifications</button>
-            <button class="nav-btn" data-section="education">Education</button>
-            <button class="nav-btn" data-section="contact">Contact</button>
-        </nav>
+        <div class="hero-stage">
+          <!-- Floating Voice Intro Play/Pause Control -->
+          <button class="voice-orb" id="voice-btn" type="button" aria-label="Play voice introduction">
+            <span class="voice-ring" aria-hidden="true"></span>
+            <span class="voice-ring ring-2" aria-hidden="true"></span>
+            <span class="voice-icon" id="voice-icon">▶</span>
+            <span class="voice-label" id="voice-label">PLAY INTRO</span>
+          </button>
+          <audio id="intro-audio" src="assets/intro.mp3" preload="metadata"></audio>
 
-        <button class="primary-btn nav-cta" data-go="contact">Hire Me</button>
-    </header>
+          <img
+            id="hero-photo"
+            src="assets/subbu_hero.webp"
+            alt="Subbu smiling at his laptop"
+            class="hero-portrait"
+            width="864"
+            height="1152"
+            decoding="async"
+          >
+        </div>
+      </div>
 
-    <!-- Main Content -->
-    <main class="main-content">
+      <!-- Subtle bottom divider between Hero & About -->
+      <div class="wave wave-hero-seam" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+          <path d="M0,40 C240,85 480,0 720,40 C960,80 1200,10 1440,42 L1440,80 L0,80 Z" fill="#e6251d"/>
+        </svg>
+      </div>
+    </section>
 
-        <!-- Home / Hero Section -->
-        <section id="home" class="content-section active">
-            <div class="hero-grid">
-                <div class="hero-text">
-                    <span class="section-badge">WELCOME TO MY PORTFOLIO</span>
-                    <h1 id="home-greeting">Hi, I'm Subbu.</h1>
-                    <p class="full-name" id="home-fullname">Konatham Venkata Subrahmanyeswara Rao</p>
-                    <h2 id="home-headline">B.Tech Information Technology Student | AI/ML &amp; Data Analytics</h2>
-                    <p id="home-tagline" class="hero-desc">
-                        Building data-driven applications and intelligent software using Python, Java, and MySQL.
-                    </p>
+    <!-- 2. ABOUT (3D Swinging Lanyard ID Card + Bio + 3 Highlights) -->
+    <section id="about" class="about section-accent-deep">
+      <span class="sparkle sparkle-3" aria-hidden="true">✦</span>
+      <div class="container about-grid">
 
-                    <div class="home-buttons">
-                        <button class="primary-btn" data-go="projects">Explore My Work →</button>
-                        <a href="assets/resume.pdf" download class="secondary-btn">↓ Download Resume</a>
-                        <button class="secondary-btn" data-go="contact">Contact Me</button>
-                        <button class="intro-audio-btn" id="intro-audio-btn" type="button">
-                            <span class="play-icon" id="play-icon">▶</span>
-                            <span id="audio-label">Hear My Intro</span>
-                            <span class="soundwave" id="soundwave" aria-hidden="true">
-                                <i></i><i></i><i></i><i></i><i></i>
-                            </span>
-                        </button>
-                    </div>
-
-                    <audio id="intro-audio" src="assets/intro.mp3" preload="metadata"></audio>
-
-                    <div class="hero-tags">
-                        <span class="hero-tag">Python</span>
-                        <span class="hero-tag">Java</span>
-                        <span class="hero-tag">MySQL</span>
-                        <span class="hero-tag">AI/ML &amp; EDA</span>
-                        <span class="hero-tag">8.43 CGPA</span>
-                    </div>
+        <!-- 3D Hanging ID Badge -->
+        <div class="lanyard-wrap reveal">
+          <div class="lanyard-swing" id="lanyard-card">
+            <div class="lanyard-strap" aria-hidden="true">
+              <span class="strap-band"></span>
+              <span class="strap-clip"></span>
+            </div>
+            <div class="id-card" data-tilt="12">
+              <div class="id-hole" aria-hidden="true"></div>
+              <div class="id-header">
+                <span class="id-brand">SUBBU</span>
+                <span class="id-chip" id="id-status">AVAILABLE</span>
+              </div>
+              <div class="id-photo-box">
+                <img id="id-photo" src="assets/id_photo.webp" alt="Subbu ID portrait" loading="lazy">
+              </div>
+              <div class="id-meta">
+                <strong id="id-fullname">Subbu</strong>
+                <span id="id-role">IT • AI &amp; DATA</span>
+                <div class="id-foot">
+                  <span id="id-code">2023—2027</span>
+                  <span id="id-campus">DIET · AP</span>
                 </div>
-
-                <!-- Right Side: Real Photo + Floating Badges -->
-                <div class="hero-visual">
-                    <div class="photo-backdrop"></div>
-                    <img src="assets/subbu_hero.png" alt="Subbu" id="profile-photo" class="hero-photo"> 
-                    <div class="floating-badge badge-top-left">Java</div>
-                    <div class="floating-badge badge-bottom-left">Python</div>
-                    <div class="floating-badge badge-top-right">MySQL</div>
-                    <div class="floating-card">
-                        <p>Dhanekula Institute of Engineering &amp; Technology</p>
-                        <strong>• 8.43 CGPA</strong>
-                    </div>
-                </div>
+                <div class="id-barcode" aria-hidden="true"></div>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <!-- About Section -->
-        <section id="about" class="content-section">
-            <div class="section-content">
-                <p class="section-label">GET TO KNOW ME</p>
-                <h1>About Me</h1>
-                <p id="about-description" class="about-text"></p>
+        <!-- About Copy -->
+        <div class="about-copy reveal">
+          <p class="eyebrow light">GET TO KNOW ME</p>
+          <h2 class="display-md">Hello!</h2>
+          <p class="about-lead" id="about-lead"></p>
+          <p class="about-body" id="about-body"></p>
+          <div class="highlight-row" id="highlights-container"></div>
+        </div>
+      </div>
+
+      <!-- Wave: Accent Deep -> Dark -->
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0,45 C300,95 620,0 960,52 C1160,82 1320,24 1440,38 L1440,90 L0,90 Z" fill="#0d0d0d"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. MY SKILLSET (Dark Theme, 3-Column Progress Rows) -->
+    <section id="skills" class="skills section-dark">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow accent">Technical Capabilities</p>
+          <h2 class="display-md upper">My Skillset</h2>
+          <p class="muted max-sm">A practical foundation across programming, data engineering, analytics, and modern AI workflows.</p>
+        </div>
+
+        <div class="skills-grid" id="skills-container"></div>
+      </div>
+    </section>
+
+    <!-- 4. MY PROCESS (Crisp Light Theme + Tilted 3D Push-Pin Cards) -->
+    <section id="process" class="process section-light">
+      <div class="container process-layout">
+        <div class="process-intro reveal">
+          <p class="eyebrow accent">My Process</p>
+          <h2 class="display-md ink">Here's how I turn raw data into intelligent systems</h2>
+          <p class="process-sub">Every project follows a clear, repeatable engineering flow—from auditing messy input files to shipping tools people can actually use.</p>
+          <p class="process-note">Ready to ship! ↗</p>
+        </div>
+
+        <div class="process-grid" id="process-container"></div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED PROJECTS + LABS (Dark Theme) -->
+    <section id="projects" class="projects section-dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow accent">Selected Work</p>
+          <h2 class="display-lg">Work that speaks for itself</h2>
+          <p class="muted max-md">Completed dashboards, deterministic ETL pipelines, and collaborative full-stack builds—backed by real datasets and measurable outcomes.</p>
+        </div>
+
+        <div class="featured-stack" id="featured-projects"></div>
+
+        <div class="center-cta reveal">
+          <a href="https://github.com/mrsubbu27?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+            Explore All My Repositories →
+          </a>
+        </div>
+
+        <!-- Secondary Labs / In Progress Strip -->
+        <div class="labs-block">
+          <div class="section-head reveal">
+            <p class="eyebrow accent">Lab &amp; Ongoing</p>
+            <h3 class="display-sm">More Builds &amp; Experiments</h3>
+            <p class="muted max-md">Active analyses, hackathon projects, final-year concepts, and Calibo AI Academy practice notebooks.</p>
+          </div>
+          <div class="labs-grid" id="lab-projects"></div>
+
+          <div class="labs-banner reveal">
+            <a href="https://github.com/mrsubbu27/ai-ml-learning" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+              View My AI / ML Practice Notebooks on GitHub →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wave: Dark -> Accent -->
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0,38 C280,92 560,0 880,46 C1140,84 1320,24 1440,50 L1440,90 L0,90 Z" fill="#ff2e25"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 6. WORK EXPERIENCE (Bold Accent Theme, 3 Tall Cards) -->
+    <section id="experience" class="experience section-accent">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow light">Hands-On Experience</p>
+          <h2 class="display-md upper">Work Experience</h2>
+          <p class="light-muted max-sm">Practical technical training, collaborative product builds, and team-driven hackathon engineering.</p>
+        </div>
+
+        <div class="exp-grid" id="experience-container"></div>
+      </div>
+
+      <!-- Wave: Accent -> Dark -->
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0,55 C260,10 560,92 900,40 C1160,0 1320,56 1440,34 L1440,90 L0,90 Z" fill="#0d0d0d"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 7. LEADERSHIP, HACKATHONS & ENGAGEMENT (Dark Theme) -->
+    <section id="engagement" class="engagement section-dark">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow accent">Beyond Classroom</p>
+          <h2 class="display-md upper">Achievements &amp; Engagement</h2>
+          <p class="muted max-sm">Hackathon wins, national certification honors, collaborative research, and technical milestones.</p>
+        </div>
+
+        <div class="engagement-list" id="engagement-container"></div>
+      </div>
+
+      <!-- Wave: Dark -> Accent -->
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0,32 C320,90 640,0 980,50 C1180,80 1340,26 1440,42 L1440,90 L0,90 Z" fill="#ff2e25"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 8. CERTIFICATIONS & EDUCATION (Bold Accent Theme) -->
+    <section id="certifications" class="certifications section-accent">
+      <span class="sparkle sparkle-4" aria-hidden="true">✦</span>
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow light">Verified Credentials</p>
+          <h2 class="display-md">Certifications</h2>
+          <p class="light-muted max-sm">Industry and national credentials validating core IT, software engineering, and database foundations.</p>
+        </div>
+
+        <div class="cert-grid" id="certifications-container"></div>
+
+        <div class="edu-block">
+          <p class="eyebrow light center-text reveal">Academic Foundation</p>
+          <div class="edu-grid" id="education-container"></div>
+        </div>
+      </div>
+
+      <!-- Wave: Accent -> Light -->
+      <div class="wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0,48 C280,0 600,90 920,42 C1160,8 1340,56 1440,36 L1440,90 L0,90 Z" fill="#f6f6f4"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 9. PROFESSIONAL SOFT SKILLS (Light Theme) -->
+    <section id="soft-skills" class="soft-skills section-light">
+      <div class="container">
+        <div class="section-head center reveal">
+          <p class="eyebrow accent">Core Competencies</p>
+          <h2 class="display-md ink upper">Professional Soft Skills</h2>
+          <p class="ink-muted max-sm">How I collaborate, communicate findings, and adapt quickly on engineering teams.</p>
+        </div>
+
+        <div class="soft-grid" id="soft-skills-container"></div>
+      </div>
+    </section>
+
+    <!-- 10. OVERSIZED "CONTACT" + FLOATING ACCENT FORM CARD (Light Theme) -->
+    <section id="contact" class="contact section-light">
+      <div class="contact-stage">
+        <div class="contact-backdrop" aria-hidden="true">CONTACT</div>
+
+        <div class="contact-card reveal" id="contact-card">
+          <div class="contact-card-head">
+            <span class="contact-pill">GET IN TOUCH</span>
+            <button type="button" class="copy-email-btn" id="copy-email-btn">
+              <span id="copy-email-text">Copy Email</span>
+            </button>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-col">
+              <label class="field">
+                <span>First Name</span>
+                <input type="text" name="firstName" placeholder="Your first name" required>
+              </label>
+              <label class="field">
+                <span>Last Name</span>
+                <input type="text" name="lastName" placeholder="Your last name">
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input type="email" name="email" placeholder="you@company.com" required>
+              </label>
             </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="content-section">
-            <div class="section-content">
-                <p class="section-label">WHAT I WORK WITH</p>
-                <h1>My Skills</h1>
-                <div id="skills-container" class="cards-container"></div>
+            <div class="form-col">
+              <label class="field field-grow">
+                <span>Message</span>
+                <textarea name="message" rows="6" placeholder="Tell me about an internship, role, or project idea..." required></textarea>
+              </label>
             </div>
-        </section>
 
-        <!-- Experience Section -->
-        <section id="experience" class="content-section">
-            <div class="section-content">
-                <p class="section-label">MY LEARNING JOURNEY</p>
-                <h1>Training Experience</h1>
-                <div id="experience-container" class="cards-container"></div>
+            <div class="form-footer">
+              <p class="form-hint" id="form-hint">
+                Or email directly at <a id="direct-email-link" href="mailto:konathamsubbuyadav@gmail.com">konathamsubbuyadav@gmail.com</a>
+              </p>
+              <button type="submit" class="btn btn-white btn-send" id="submit-btn">Send Message →</button>
             </div>
-        </section>
+          </form>
+        </div>
+      </div>
+    </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="content-section">
-            <div class="section-content">
-                <p class="section-label">WHAT I'VE BEEN BUILDING</p>
-                <h1>My Projects</h1>
-                <div id="projects-container" class="cards-container"></div>
-            </div>
-        </section>
+  </main>
 
-        <!-- Training Section -->
-        <section id="training" class="content-section">
-            <div class="section-content">
-                <p class="section-label">PRACTICE AND LEARNING</p>
-                <h1>Training &amp; Assignments</h1>
-                <div id="training-container" class="cards-container"></div>
-            </div>
-        </section>
+  <!-- 11. EDITORIAL DARK FOOTER + GIANT WORDMARK -->
+  <footer class="site-footer section-dark">
+    <div class="container">
+      <div class="footer-meta">
+        <div>
+          <p class="footer-label">ROLE &amp; FOCUS</p>
+          <p>B.Tech IT Student · AI/ML &amp; Data</p>
+          <p id="footer-location" class="muted">Vijayawada, Andhra Pradesh, India</p>
+        </div>
+        <div>
+          <p class="footer-label">LOCAL TIME (IST)</p>
+          <p id="ist-clock" class="mono">—</p>
+          <p id="footer-availability" class="muted">Open to 2027 Internships &amp; Roles</p>
+        </div>
+        <div>
+          <p class="footer-label">CONNECT</p>
+          <div class="footer-links">
+            <a id="footer-github" href="https://github.com/mrsubbu27" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a id="footer-linkedin" href="https://www.linkedin.com/in/konatham-rao/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a id="footer-email" href="mailto:konathamsubbuyadav@gmail.com">Email ↗</a>
+          </div>
+        </div>
+      </div>
 
-        <!-- Certifications Section -->
-        <section id="certifications" class="content-section">
-            <div class="section-content">
-                <p class="section-label">ACHIEVEMENTS &amp; CREDENTIALS</p>
-                <h1>Certifications</h1>
-                <div id="certifications-container" class="cards-container"></div>
-            </div>
-        </section>
+      <div class="wordmark" id="footer-wordmark" aria-hidden="true">subbu</div>
 
-        <!-- Education Section -->
-        <section id="education" class="content-section">
-            <div class="section-content">
-                <p class="section-label">MY ACADEMIC BACKGROUND</p>
-                <h1>Education</h1>
-                <div id="education-container" class="cards-container"></div>
-            </div>
-        </section>
+      <div class="footer-bottom">
+        <p>© 2026 Konatham Venkata Subrahmanyeswara Rao</p>
+        <a href="#home" class="back-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
 
-        <!-- Contact Section -->
-        <section id="contact" class="content-section">
-            <div class="section-content">
-                <p class="section-label">LET'S CONNECT</p>
-                <h1>Contact Me</h1>
-                <p>Interested in connecting or discussing opportunities? Feel free to reach out.</p>
-                <div id="contact-container" class="contact-links"></div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="site-footer">
-        <p>© 2026 Subbu • Konatham Venkata Subrahmanyeswara Rao</p>
-    </footer>
-
-    <script src="js/main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

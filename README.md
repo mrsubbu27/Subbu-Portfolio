@@ -1,17 +1,26 @@
-{
-  "profile": {
-    "name": "Konatham Venkata Subrahmanyeswara Rao",
-    "nickname": "Subbu",
-    "greeting": "Hi, I'm Subbu.",
-    "headline": "B.Tech Information Technology Student",
-    "tagline": "Learning, building, and exploring technology.",
-    "about": "I'm an Information Technology student interested in software development and Artificial Intelligence. Currently, I'm undergoing technical training at Calibo AI Academy, where I'm developing my skills in programming, databases, data analysis, and AI technologies.",
-    "location": "Andhra Pradesh, India",
-    "photo": "assets/profile.jpg"
-  },
+# Subbu — Personal Portfolio
 
-  "social": {
-    "github": "https://github.com/mrsubbu27",
-    "linkedin": "https://www.linkedin.com/in/konatham-rao/"
-  }
-}
+Redesigned editorial portfolio inspired by bold alternating color blocks, SVG wave transitions, cutout hero photography, and tactile CSS 3D depth (swinging ID lanyard badge, tilted push-pin process cards, interactive spotlight project cards).
+
+## Quick Setup & Customization
+
+All text, skills, projects, certifications, and links live in `data/portfolio.json`.
+
+### 1. Add your Resume PDF (enables Hero download link)
+1. Save your resume as `assets/resume.pdf`.
+2. In `data/portfolio.json`, set:
+   ```json
+   "resume": "assets/resume.pdf"
+   ```
+
+### 2. Enable direct contact form delivery (optional)
+By default, submitting the contact form opens a pre-filled email draft (`mailto:`). To send messages directly with no backend, create a free form on [Formspree](https://formspree.io) or [Web3Forms](https://web3forms.com) and set `"formEndpoint"` in `data/portfolio.json`.
+
+### 3. Preview locally
+```bash
+python -m http.server 8000
+```
+Open `http://localhost:8000`.
+
+### 4. Deploy to GitHub Pages
+Push the contents of this folder to the root of your `Subbu-Portfolio` repository (`main` branch).
