@@ -210,10 +210,10 @@
       "description": "Collaborated on analyzing Indian technology job roles, salary trends, skills demand, and internship stipends using Python EDA."
     },
     {
-      "role": "Top 5% · Elite",
+      "role": "Top 5% · Elite Gold",
       "title": "NPTEL Human Computer Interaction (HCI)",
-      "org": "NPTEL National Certification · 2026",
-      "description": "Earned Elite certification finishing in the Top 5% of candidates nationwide."
+      "org": "IIIT Delhi · Jan–Apr 2026",
+      "description": "Scored 98% (25/25 assignments, 72.5/75 exam) to earn Elite + Gold certification in the Top 5% out of 23,139 certified candidates."
     },
     {
       "role": "Research Proposal",
@@ -224,22 +224,28 @@
   ],
   "certifications": [
     {
-      "issuer": "NPTEL · 2026",
+      "issuer": "NPTEL · IIIT Delhi · Jan–Apr 2026",
       "name": "Human Computer Interaction (HCI)",
-      "badge": "Elite · Top 5%",
-      "credentialUrl": ""
+      "badge": "Elite · Top 5% · 98%",
+      "credentialUrl": "https://nptel.ac.in/noc/E_Certificate/NOC26CS70S16810223304613101"
     },
     {
-      "issuer": "NPTEL · 2026",
-      "name": "Software Testing",
-      "badge": "Verified",
-      "credentialUrl": ""
+      "issuer": "NPTEL · IIT Kharagpur · Jan–Apr 2026",
+      "name": "Blockchain and its Applications",
+      "badge": "Elite · 60%",
+      "credentialUrl": "https://nptel.ac.in/noc/E_Certificate/NOC26CS34S86810225404613101"
     },
     {
-      "issuer": "NPTEL · 2026",
+      "issuer": "NPTEL · IIT Kharagpur · Jul–Oct 2025",
       "name": "Software Project Management",
-      "badge": "Verified",
-      "credentialUrl": ""
+      "badge": "Certified · 58%",
+      "credentialUrl": "https://archive.nptel.ac.in/content/noc/NOC25/SEM2/Ecertificates/106/noc25-cs109/Course/NPTEL25CS109S57210019110589917.pdf"
+    },
+    {
+      "issuer": "NPTEL · IIIT Bangalore · Jul–Oct 2025",
+      "name": "Software Testing",
+      "badge": "Certified · 57%",
+      "credentialUrl": "https://archive.nptel.ac.in/content/noc/NOC25/SEM2/Ecertificates/106/noc25-cs113/Course/NPTEL25CS113S67210039710589917.pdf"
     },
     {
       "issuer": "Infosys Springboard · 2025",
