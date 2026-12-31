@@ -5,27 +5,38 @@
     "wordmark": "subbu",
     "greeting": "Hi, I'm Subbu",
     "headline": "Aspiring AI Engineer",
-    "tagline": "I build AI applications and data pipelines with Python and SQL, with a focus on generative and agentic AI.",
-    "aboutLead": "I'm Subbu — Konatham Venkata Subrahmanyeswara Rao, a final-year B.Tech Information Technology undergraduate at Dhanekula Institute of Engineering and Technology (8.43 CGPA).",
-    "about": "Aspiring AI Engineer focused on Generative AI, Agentic AI, and AI Application Development. Currently completing hands-on training at Calibo AI Academy — building practical skills across Python analytics, ETL pipelines, LLMs, prompt engineering, and deployed AI/data applications.",
+    "tagline": "Learning and building with Python, SQL, Machine Learning, and Generative AI. Focused on turning ideas into practical applications.",
+    "aboutParagraphs": [
+      "I'm Subbu, a final-year B.Tech Information Technology student at Dhanekula Institute of Engineering and Technology. My interest in technology has grown through learning programming, databases, data analytics, and Artificial Intelligence.",
+      "Currently, I'm undergoing technical training at Calibo AI Academy, where I'm developing practical skills through hands-on learning and projects involving Python, SQL, data processing, and AI-related technologies.",
+      "I enjoy understanding how technologies work and applying them to solve practical problems. My current goal is to grow into an AI Engineer by strengthening my programming fundamentals and developing useful AI-powered applications."
+    ],
     "location": "Vijayawada, Andhra Pradesh, India",
-    "availability": "Open to 2027 AI Engineer & GenAI Roles",
+    "availability": "Open to 2027 AI Engineer Opportunities",
     "email": "konathamsubbuyadav@gmail.com",
     "heroPhoto": "assets/subbu_hero.webp",
     "idPhoto": "assets/id_photo.webp",
     "introAudio": "assets/intro.mp3",
     "resume": "assets/resume.pdf",
-    "introSpeech": "Hi, I'm Subbu — Konatham Venkata Subrahmanyeswara Rao, an aspiring AI Engineer focused on Generative AI, Agentic AI, and AI Application Development. I build data-driven applications and ETL pipelines using Python, SQL, and modern AI workflows. Feel free to explore my projects and connect with me!"
+    "introSpeech": "Hi, I'm Subbu — Konatham Venkata Subrahmanyeswara Rao, a final-year B.Tech Information Technology student at Dhanekula Institute of Engineering and Technology. I'm an aspiring AI Engineer learning and building with Python, SQL, Machine Learning, and Generative AI. Feel free to explore my projects and connect with me."
   },
   "social": {
     "github": "https://github.com/mrsubbu27",
-    "linkedin": "https://www.linkedin.com/in/konatham-rao/"
+    "linkedin": "https://linkedin.com/in/konatham-rao/"
   },
   "formEndpoint": "",
+  "interests": [
+    "Generative AI",
+    "Agentic AI",
+    "AI Application Development",
+    "Machine Learning",
+    "Data Analytics",
+    "Software Development"
+  ],
   "highlights": [
     {
       "icon": "cap",
-      "label": "8.43 CGPA",
+      "label": "8.43 / 10 CGPA",
       "sub": "B.Tech IT · 2023–2027"
     },
     {
@@ -35,7 +46,7 @@
     },
     {
       "icon": "sparkles",
-      "label": "AI & Data",
+      "label": "Trainee",
       "sub": "Calibo AI Academy"
     }
   ],
@@ -43,198 +54,241 @@
     "role": "ASPIRING AI ENGINEER",
     "code": "2023—2027",
     "campus": "DIET · AP",
-    "status": "AVAILABLE"
+    "status": "STUDENT · 2027"
   },
   "verifiedHighlights": [
-    "1st Prize · Manthan Hackathon",
+    "1st Prize · Manthan Mini Hackathon",
     "50K-Row MySQL ETL",
     "NPTEL HCI · Top 5%",
-    "Python · SQL · ML"
+    "Calibo AI Academy Trainee"
   ],
   "skillGroups": [
     {
-      "code": "PR",
-      "category": "Programming Languages",
-      "items": ["Python", "SQL", "Java"]
+      "code": "CW",
+      "category": "Comfortable Working With",
+      "subtitle": "Core fundamentals I use regularly",
+      "items": [
+        "Python",
+        "SQL",
+        "MySQL",
+        "Java Fundamentals",
+        "Object-Oriented Programming Fundamentals",
+        "DBMS"
+      ]
     },
     {
-      "code": "DA",
-      "category": "Data Analysis & Visualization",
-      "items": ["Pandas", "NumPy", "Exploratory Data Analysis", "Matplotlib", "Seaborn", "Plotly"]
+      "code": "PE",
+      "category": "Practical Exposure",
+      "subtitle": "Used hands-on in coursework and projects",
+      "items": [
+        "NumPy",
+        "Pandas",
+        "Exploratory Data Analysis",
+        "Data Cleaning",
+        "Data Preprocessing",
+        "ETL Pipelines",
+        "Data Validation",
+        "Scikit-learn",
+        "K-Means Clustering",
+        "Streamlit",
+        "Git and GitHub"
+      ]
     },
     {
-      "code": "AI",
-      "category": "AI, ML & GenAI",
-      "items": ["Scikit-learn", "K-Means & RFM", "LLM Fundamentals", "Prompt Engineering", "Agentic AI (Learning)"]
-    },
-    {
-      "code": "DB",
-      "category": "Databases & Pipelines",
-      "items": ["MySQL (InnoDB)", "ETL Pipelines", "Data Validation", "SQL Joins & DBMS", "PostgreSQL (Team Project)"]
-    },
-    {
-      "code": "AP",
-      "category": "Apps & Tools",
-      "items": ["Streamlit", "Git & GitHub", "Jupyter Notebook", "VS Code", "MySQL Workbench"]
-    },
-    {
-      "code": "CS",
-      "category": "Core CS Concepts",
-      "items": ["OOP", "DBMS & Normalization", "Software Testing", "Human-Computer Interaction"]
+      "code": "CL",
+      "category": "Currently Learning",
+      "subtitle": "Actively studying through training and builds",
+      "items": [
+        "Machine Learning",
+        "Generative AI",
+        "Large Language Models",
+        "Prompt Engineering",
+        "Agentic AI",
+        "AI Application Development"
+      ]
     }
   ],
   "process": [
     {
       "step": "01",
-      "title": "Explore",
-      "description": "Audit raw datasets, profile schemas, spot missing values, duplicate keys, and mixed formats before touching a model.",
+      "title": "Understand the Problem",
+      "description": "Clarify the question, inspect raw inputs, and spot missing values, duplicates, or format issues early.",
       "tone": "red"
     },
     {
       "step": "02",
-      "title": "Clean & Engineer",
-      "description": "Build deterministic validation rules, normalize records, handle edge cases, and structure clean tables in MySQL.",
+      "title": "Clean & Prepare Data",
+      "description": "Write repeatable cleaning and validation steps so records are consistent and ready for SQL or analysis.",
       "tone": "light"
     },
     {
       "step": "03",
-      "title": "Model & Analyze",
-      "description": "Apply statistical analysis, RFM scoring, clustering, and clear visual storytelling to surface real insights.",
+      "title": "Analyze & Build",
+      "description": "Apply core Python, SQL, or ML techniques to build focused dashboards, pipelines, and prototypes.",
       "tone": "red"
     },
     {
       "step": "04",
-      "title": "Validate & Ship",
-      "description": "Verify outputs reproducibly, wrap insights into interactive dashboards or apps, and deploy cleanly for users.",
+      "title": "Document & Review",
+      "description": "Verify outputs carefully, write clear READMEs, and note limitations honestly before sharing.",
       "tone": "light"
     }
   ],
   "featuredProjects": [
     {
-      "badge": "Flagship Project · Data & ML",
+      "badge": "Completed · Individual Project",
       "name": "Customer Segmentation Dashboard",
-      "summary": "An interactive Streamlit dashboard that segments e-commerce customers into actionable marketing tiers (Champions, Loyal, Regular, At Risk) using RFM analysis and K-Means clustering on the UCI Online Retail dataset.",
-      "metrics": ["541K → 397K cleaned rows", "4 K-Means segments", "Country-level filters"],
-      "technologies": ["Python", "Pandas", "Scikit-learn", "Streamlit", "Matplotlib", "Seaborn"],
       "status": "Completed",
+      "problem": "E-commerce transaction logs contain hundreds of thousands of raw rows, making it difficult to understand distinct customer purchasing groups manually.",
+      "overview": "A customer segmentation project that uses RFM analysis and K-Means clustering to group customers based on purchasing behaviour, wrapped in an interactive Streamlit dashboard.",
+      "highlights": [
+        "Customer data analysis",
+        "RFM feature preparation",
+        "Customer segmentation",
+        "Interactive dashboard"
+      ],
+      "metrics": ["UCI Online Retail dataset", "541K → 397K cleaned rows", "4 K-Means segments"],
+      "technologies": ["Python", "Pandas", "Scikit-learn", "K-Means", "Streamlit"],
+      "contribution": "Individual project — implemented data cleaning, RFM feature calculation, K-Means clustering, Streamlit dashboard UI, and deployment on Render.",
+      "learningOutcomes": "Learned how data cleaning impacts clustering results, how StandardScaler prepares features for K-Means, and how to turn notebook analysis into an interactive web app.",
       "github": "https://github.com/mrsubbu27/customer-segmentation-dashboard",
       "demo": "https://customer-segmentation-dashboard-2.onrender.com",
-      "demoNote": "Free Render server — may take ~30–60s to wake"
+      "demoNote": "Free Render instance — first load may take ~30–60s to wake."
     },
     {
-      "badge": "Data Engineering · Python + MySQL",
+      "badge": "Completed · Individual Project",
       "name": "Retail Order Reporting ETL Pipeline",
-      "summary": "A deterministic, idempotent Python ETL pipeline that profiles, cleans, validates, deduplicates, and loads retail order lines into MySQL 8.0+ InnoDB with exact integer-paise math and full row-level audit trails.",
-      "metrics": ["50,000 rows processed (5.6 MB)", "9 ordered validation rules", "49,296 unique line IDs"],
-      "technologies": ["Python", "MySQL 8.0", "SQL", "ETL", "Data Validation"],
       "status": "Completed",
+      "problem": "Raw retail order files arrive with blanks, inconsistent date formats, and repeated order line IDs that break direct SQL reporting.",
+      "overview": "An ETL pipeline designed to process retail order data, clean records, perform validation, and prepare structured data for reporting in MySQL.",
+      "highlights": [
+        "Data extraction",
+        "Data transformation",
+        "Data cleaning",
+        "Data validation",
+        "MySQL integration"
+      ],
+      "metrics": ["50,000 rows processed", "9 ordered validation rules", "49,296 unique line IDs"],
+      "technologies": ["Python", "MySQL", "Pandas", "SQL"],
+      "contribution": "Individual project — built the Python extraction and rule-based validation workflow, deduplication logic, audit exports, and MySQL InnoDB loading pipeline.",
+      "learningOutcomes": "Gained practical experience writing deterministic data validation rules, handling duplicate versions, designing repeatable full-refresh loads, and verifying structured reporting tables.",
       "github": "https://github.com/mrsubbu27/retail-order-etl",
       "demo": ""
     },
     {
-      "badge": "Collaborative Team Build · Full-Stack",
-      "name": "Calibo Attendance",
-      "summary": "Co-built full-stack attendance and leave tracking platform for Calibo AI Academy replacing manual spreadsheets across three roles: Trainer roll call, Learner mobile view, and Admin live batch reports.",
-      "metrics": ["3 role-based portals", "JWT auth & RBAC", "CI workflow enabled"],
-      "technologies": ["React 19", "FastAPI", "PostgreSQL", "Material UI", "SQLAlchemy"],
-      "status": "Live",
-      "github": "https://github.com/mrsubbu27/calibo-attendance",
-      "demo": "https://calibo-attendance.vercel.app",
-      "demoNote": "Co-built collaboratively with teammates"
+      "badge": "Team Project · In Progress",
+      "name": "India Tech Career Intelligence",
+      "status": "Team Project · In Progress",
+      "problem": "Students entering the Indian tech job market need a clearer view of roles, required skills, locations, and salary patterns instead of relying on guesswork.",
+      "overview": "A collaborative data analysis project exploring technology career-related information and insights across job roles, skills, locations, and compensation trends.",
+      "highlights": [
+        "Collaborative team analysis",
+        "Job role and skills exploration",
+        "Salary and location trends"
+      ],
+      "metrics": ["5-member hackathon team"],
+      "technologies": ["Python", "NumPy", "Pandas", "Matplotlib", "Seaborn"],
+      "contribution": "Team project (five members). Individual contribution breakdown is pending finalization once the team completes the analysis.",
+      "learningOutcomes": "Practicing collaborative GitHub workflows, shared exploratory data analysis, and structuring team-level analytical questions.",
+      "github": "https://github.com/mrsubbu27/india-tech-career-intelligence",
+      "demo": ""
+    },
+    {
+      "badge": "Ongoing Final-Year Project · Planning",
+      "name": "Sonic Presence",
+      "status": "Ongoing · Planning Stage",
+      "problem": "Conventional manual roll calls consume class time and are vulnerable to proxy attendance.",
+      "overview": "My ongoing final-year project exploring a proxy-resistant classroom attendance system concept using near-ultrasonic sound signals and Android smartphones. Currently in the planning stage — planned features are not yet completed functionality.",
+      "highlights": [
+        "Classroom attendance challenges",
+        "Near-ultrasonic communication concept",
+        "Android smartphone integration (planned)",
+        "Attendance verification (planned)"
+      ],
+      "metrics": [],
+      "technologies": ["Android", "Audio Signal Processing (Planned)"],
+      "contribution": "Final-year project concept and planning phase — final individual vs. team implementation scope will be documented as development progresses.",
+      "learningOutcomes": "Researching practical hardware/audio constraints, classroom reliability factors, and system design trade-offs before implementation.",
+      "github": "",
+      "demo": ""
     }
   ],
   "labProjects": [
     {
+      "category": "Collaborative Team Build · Live",
+      "name": "Calibo Attendance",
+      "description": "Co-built full-stack attendance and leave tracking app for Calibo AI Academy (React 19, FastAPI, PostgreSQL) with shared team ownership across roles.",
+      "status": "Live Demo",
+      "github": "https://github.com/mrsubbu27/calibo-attendance",
+      "demo": "https://calibo-attendance.vercel.app"
+    },
+    {
       "category": "Python + SQL Analysis",
       "name": "Campus Energy Use & Conservation",
-      "description": "Analysis of campus electricity consumption to identify high-energy-intensity buildings, assess data quality, and prioritize up to five buildings for conservation.",
+      "description": "Analysis of campus electricity consumption to identify high-energy-intensity buildings, assess data quality, and prioritize buildings for conservation.",
       "status": "Active Repo",
-      "github": "https://github.com/mrsubbu27/Campus-Energy-Use-and-Conservation-Planning"
-    },
-    {
-      "category": "2026 Hackathon Team Project",
-      "name": "India Tech Career Intelligence",
-      "description": "Five-member EDA project analyzing Indian tech job roles, in-demand skills, salary ranges, internship stipends, and hiring patterns.",
-      "status": "In Progress",
-      "github": "https://github.com/mrsubbu27/india-tech-career-intelligence"
-    },
-    {
-      "category": "Final Year Project",
-      "name": "Sonic Presence",
-      "description": "Planned proxy-resistant classroom attendance system using near-ultrasonic sound signals and Android smartphones to verify physical presence.",
-      "status": "Planning",
-      "github": ""
+      "github": "https://github.com/mrsubbu27/Campus-Energy-Use-and-Conservation-Planning",
+      "demo": ""
     },
     {
       "category": "Calibo AI Academy Labs",
       "name": "AI/ML, NumPy, Pandas & SQL Practice",
-      "description": "Hands-on notebooks and exercises covering numerical computing, DataFrame workflows, SQL queries, and AI/ML assessments.",
+      "description": "Hands-on notebooks and practice assignments completed during technical training at Calibo AI Academy.",
       "status": "Ongoing",
-      "github": "https://github.com/mrsubbu27/ai-ml-learning"
+      "github": "https://github.com/mrsubbu27/ai-ml-learning",
+      "demo": ""
     }
   ],
-  "experience": [
+  "primaryTraining": {
+    "badge": "Technical Training (Not Employment)",
+    "title": "Calibo AI Academy Trainee",
+    "organization": "Calibo AI Academy",
+    "description": "Currently undergoing technical training focused on programming, data technologies, and Artificial Intelligence through guided practice and hands-on projects.",
+    "areas": [
+      "Python Programming",
+      "SQL and Database Management",
+      "NumPy and Pandas",
+      "Data Analysis",
+      "Machine Learning Fundamentals",
+      "Generative AI",
+      "Prompt Engineering",
+      "Large Language Models",
+      "Practical AI Applications"
+    ]
+  },
+  "virtualInternships": [
     {
-      "title": "Trainee — AI/ML & Data",
-      "organization": "Calibo AI Academy",
-      "type": "Technical Training",
-      "description": "Building hands-on foundations in Python data analysis, EDA, visualization, SQL/MySQL, LLM fundamentals, prompt engineering, Agentic AI, and DBIM (Digital Business Innovation Methodology) applied to real-world problems.",
-      "skills": ["Python", "LLMs", "Prompt Engineering", "Agentic AI", "EDA", "DBIM"]
-    },
-    {
+      "type": "Virtual Internship · Jun–Aug 2026 (8 Weeks)",
       "title": "AI-ML Virtual Internship",
-      "organization": "AICTE – EduSkills · Google for Developers",
-      "type": "Jun–Aug 2026 · 8 Weeks · Grade O",
-      "description": "Completed the 8-week AI-ML Virtual Internship supported by the India Edu Program, Google for Developers, earning Grade O (Outstanding).",
-      "skills": ["AI/ML", "Google for Developers", "Grade O (90–100)"]
-    },
-    {
-      "title": "Business Analyst Virtual Internship",
-      "organization": "AICTE – EduSkills · Celonis",
-      "type": "Apr–Jun 2026 · 8 Weeks · Grade O",
-      "description": "Completed the 8-week Business Analyst Virtual Internship supported by Celonis, earning Grade O (Outstanding).",
-      "skills": ["Business Analysis", "Celonis", "Grade O (90–100)"]
-    }
-  ],
-  "engagement": [
-    {
-      "role": "Winner · 1st Prize",
-      "title": "Manthan Mini Hackathon (October Edition)",
-      "org": "Team Velocity Vectors",
-      "description": "Secured First Prize competing alongside Team Velocity Vectors in the Manthan Mini Hackathon."
-    },
-    {
-      "role": "Hackathon Project",
-      "title": "India Tech Career Intelligence 2026",
-      "org": "5-Member Data Analysis Team",
-      "description": "Collaborated on analyzing Indian technology job roles, salary trends, skills demand, and internship stipends using Python EDA."
-    },
-    {
-      "role": "Top 5% · Elite Gold",
-      "title": "NPTEL Human Computer Interaction (HCI)",
-      "org": "IIIT Delhi · Jan–Apr 2026",
-      "description": "Scored 98% (25/25 assignments, 72.5/75 exam) to earn Elite + Gold certification in the Top 5% out of 23,139 certified candidates."
-    },
-    {
-      "role": "Research Proposal",
-      "title": "Explainable Multimodal Brain Tumor Analysis",
-      "org": "AI / Healthcare Concept",
-      "description": "Exploring deep learning and Explainable AI techniques combining brain MRI imagery and clinical context for interpretable diagnostics."
-    }
-  ],
-  "certifications": [
-    {
-      "issuer": "AICTE – EduSkills · Google for Developers · Jun–Aug 2026",
-      "name": "AI-ML Virtual Internship (8 Weeks)",
-      "badge": "Grade O · Outstanding",
+      "organization": "AICTE – EduSkills · Supported by Google for Developers",
+      "description": "Completed the 8-week virtual internship under the India Edu Program (Google for Developers), earning Grade O (Outstanding).",
+      "skills": ["Grade O (90–100)", "AI/ML Fundamentals"],
       "credentialUrl": "https://certificate.eduskillsfoundation.org/verify/4356b1a4692f198abf1d/4356b1a4692f198abf1d"
     },
     {
-      "issuer": "AICTE – EduSkills · Celonis · Apr–Jun 2026",
-      "name": "Business Analyst Virtual Internship (8 Weeks)",
-      "badge": "Grade O · Outstanding",
+      "type": "Virtual Internship · Apr–Jun 2026 (8 Weeks)",
+      "title": "Business Analyst Virtual Internship",
+      "organization": "AICTE – EduSkills · Supported by Celonis",
+      "description": "Completed the 8-week virtual internship supported by Celonis, earning Grade O (Outstanding).",
+      "skills": ["Grade O (90–100)", "Business Analysis"],
       "credentialUrl": "https://certificate.eduskillsfoundation.org/verify/4d249f6c37cf97250b08/4d249f6c37cf97250b08"
+    }
+  ],
+  "achievements": [
+    {
+      "role": "1st Prize",
+      "title": "Manthan Mini Hackathon (October Edition)",
+      "org": "Team Velocity Vectors",
+      "description": "Won First Prize competing with Team Velocity Vectors in the Manthan Mini Hackathon."
     },
+    {
+      "role": "Top 5% · Elite Gold",
+      "title": "NPTEL Human-Computer Interaction (HCI)",
+      "org": "IIIT Delhi · Jan–Apr 2026",
+      "description": "Scored 98% (25/25 online assignments, 72.5/75 proctored exam) to earn Elite + Gold certification in the Top 5% out of 23,139 certified candidates."
+    }
+  ],
+  "certifications": [
     {
       "issuer": "NPTEL · IIIT Delhi · Jan–Apr 2026",
       "name": "Human Computer Interaction (HCI)",
@@ -260,6 +314,18 @@
       "credentialUrl": "https://archive.nptel.ac.in/content/noc/NOC25/SEM2/Ecertificates/106/noc25-cs113/Course/NPTEL25CS113S67210039710589917.pdf"
     },
     {
+      "issuer": "AICTE – EduSkills · Google for Developers · Jun–Aug 2026",
+      "name": "AI-ML Virtual Internship (8 Weeks)",
+      "badge": "Grade O · Outstanding",
+      "credentialUrl": "https://certificate.eduskillsfoundation.org/verify/4356b1a4692f198abf1d/4356b1a4692f198abf1d"
+    },
+    {
+      "issuer": "AICTE – EduSkills · Celonis · Apr–Jun 2026",
+      "name": "Business Analyst Virtual Internship (8 Weeks)",
+      "badge": "Grade O · Outstanding",
+      "credentialUrl": "https://certificate.eduskillsfoundation.org/verify/4d249f6c37cf97250b08/4d249f6c37cf97250b08"
+    },
+    {
       "issuer": "Infosys Springboard · 2025",
       "name": "Database Management System (Parts 1 & 2)",
       "badge": "Completed",
@@ -268,47 +334,28 @@
   ],
   "education": [
     {
-      "degree": "B.Tech in Information Technology",
+      "degree": "B.Tech – Information Technology",
       "institution": "Dhanekula Institute of Engineering and Technology",
       "location": "Ganguru, Andhra Pradesh",
       "duration": "2023 – 2027",
-      "score": "8.43 / 10 CGPA"
+      "score": "CGPA: 8.43 / 10",
+      "note": "Retained pending verification against official academic record."
     },
     {
       "degree": "Intermediate (MPC)",
       "institution": "Sri Chaitanya Junior College",
       "location": "Vuyyuru, Andhra Pradesh",
       "duration": "2021 – 2023",
-      "score": "89.3%"
+      "score": "89.3%",
+      "note": ""
     },
     {
       "degree": "SSC (10th Class)",
       "institution": "Jesus Public School",
       "location": "Veerankilock, Andhra Pradesh",
       "duration": "2021",
-      "score": "98.17%"
-    }
-  ],
-  "softSkills": [
-    {
-      "icon": "target",
-      "title": "Problem Solving",
-      "description": "Breaking messy data and software problems into clear, testable steps before writing code."
-    },
-    {
-      "icon": "chart",
-      "title": "Data Storytelling",
-      "description": "Translating raw tables, clustering results, and metrics into visuals anyone can act on."
-    },
-    {
-      "icon": "users",
-      "title": "Team Collaboration",
-      "description": "Thriving in shared-ownership builds across hackathons and full-stack team projects."
-    },
-    {
-      "icon": "bolt",
-      "title": "Fast Adaptability",
-      "description": "Quickly picking up new stacks from MySQL ETL and Streamlit to LLMs and Agentic AI."
+      "score": "98.17%",
+      "note": ""
     }
   ]
 }
