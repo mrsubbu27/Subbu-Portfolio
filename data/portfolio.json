@@ -182,18 +182,18 @@
       "skills": ["Python", "LLMs", "Prompt Engineering", "Agentic AI", "EDA", "DBIM"]
     },
     {
-      "title": "Collaborative Software Builder",
-      "organization": "Calibo Attendance (Team)",
-      "type": "Team Product Build",
-      "description": "Worked jointly with teammates without rigid silos to design and ship a three-role attendance and leave management app (React 19 + FastAPI + PostgreSQL) deployed live for academy workflows.",
-      "skills": ["React 19", "FastAPI", "PostgreSQL", "JWT", "Git"]
+      "title": "AI-ML Virtual Internship",
+      "organization": "AICTE – EduSkills · Google for Developers",
+      "type": "Jun–Aug 2026 · 8 Weeks · Grade O",
+      "description": "Completed the 8-week AI-ML Virtual Internship supported by the India Edu Program, Google for Developers, earning Grade O (Outstanding).",
+      "skills": ["AI/ML", "Google for Developers", "Grade O (90–100)"]
     },
     {
-      "title": "Hackathon & Analytics Collaborator",
-      "organization": "Team Velocity Vectors & Data Teams",
-      "type": "Applied Problem Solving",
-      "description": "Collaborating across rapid hackathon builds — from winning First Prize at Manthan Mini Hackathon to conducting team-based Indian tech job-market exploratory data analysis.",
-      "skills": ["Teamwork", "EDA", "Data Storytelling", "Rapid Prototyping"]
+      "title": "Business Analyst Virtual Internship",
+      "organization": "AICTE – EduSkills · Celonis",
+      "type": "Apr–Jun 2026 · 8 Weeks · Grade O",
+      "description": "Completed the 8-week Business Analyst Virtual Internship supported by Celonis, earning Grade O (Outstanding).",
+      "skills": ["Business Analysis", "Celonis", "Grade O (90–100)"]
     }
   ],
   "engagement": [
@@ -223,6 +223,18 @@
     }
   ],
   "certifications": [
+    {
+      "issuer": "AICTE – EduSkills · Google for Developers · Jun–Aug 2026",
+      "name": "AI-ML Virtual Internship (8 Weeks)",
+      "badge": "Grade O · Outstanding",
+      "credentialUrl": "https://certificate.eduskillsfoundation.org/verify/4356b1a4692f198abf1d/4356b1a4692f198abf1d"
+    },
+    {
+      "issuer": "AICTE – EduSkills · Celonis · Apr–Jun 2026",
+      "name": "Business Analyst Virtual Internship (8 Weeks)",
+      "badge": "Grade O · Outstanding",
+      "credentialUrl": "https://certificate.eduskillsfoundation.org/verify/4d249f6c37cf97250b08/4d249f6c37cf97250b08"
+    },
     {
       "issuer": "NPTEL · IIIT Delhi · Jan–Apr 2026",
       "name": "Human Computer Interaction (HCI)",
